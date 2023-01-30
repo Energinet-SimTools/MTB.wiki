@@ -1,5 +1,5 @@
 # System Requirements
-  Developed on PowerFactory 2022 SP3 with python 3.8.8. Dependencies are listed in requirements.txt and can be installed with the command:
+  Developed for PowerFactory 2022 SP3 with Python 3.8.8. Dependencies are listed in requirements.txt and can be installed with the command:
 
   _python –m pip install –r requirements.txt_
 
@@ -106,7 +106,7 @@
 
 ***
 
-  * All results from the simulations are exported to the Results folder as seen below, each with a unique ID to match the study case, for a total of 32 
+  * All results from the simulations are exported to the 'Results' folder as seen below, each with a unique ID to match the study case, for a total of 32 
     if all cases are run. All simulations can also be reviewed in PowerFactory through the 32 study cases created by the test bench. 
 
   <p align="center">
@@ -115,3 +115,5 @@
     <img src="https://user-images.githubusercontent.com/122346803/213193918-4fa13376-99a7-414e-89ad-3441e058e8ab.png" width="450" height="450">
   </p>
 
+  * The test bench also creates a set of '.csv'-files that can be used with the PP-MTB Plotter to plot the results and optionally compare them with the 
+  results from PSCAD. These can also be found in the 'Results' folder.
