@@ -13,7 +13,7 @@ TestCases.xlsx are used as reference for the toolbox to obtain model information
 The Input sheet contains model-specific information as seen below. For PowerFactory, only the columns from B-J are important. For PSCAD the columns K-N are also important. 
 
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/122346803/213196793-6d4589f7-3f63-4cf7-97da-aa1b309ad7f6.png" width="1200" height="300">
+  <img src="https://user-images.githubusercontent.com/122346803/213196793-6d4589f7-3f63-4cf7-97da-aa1b309ad7f6.png" width="1200" height="200">
 </p>
 
 # Cases
