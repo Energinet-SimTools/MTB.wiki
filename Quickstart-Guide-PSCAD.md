@@ -93,9 +93,8 @@
   </p>
 
   * The test bench also creates a set of '.csv'- and corresponding '.inf'-files that can be used with the PP-MTB Plotter to plot the results and 
-  optionally compare it with results from PowerFactory. These files are found under the folder 'Plot' -> 'Data' -> 'emt'.
+  optionally compare it with results from PowerFactory. These files are found under the folder 'Output'.
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/215499493-42c7f917-b6e3-4298-83d6-c28464fe3be7.png" width="500" height="150">
+    <img src="https://user-images.githubusercontent.com/122346803/215713583-26477813-7ed9-4970-958c-43a57ded9c19.png" width="600" height="150">
   </p>
-
