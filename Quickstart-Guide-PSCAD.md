@@ -98,3 +98,9 @@
   <p align="center">
     <img src="https://user-images.githubusercontent.com/122346803/215713583-26477813-7ed9-4970-958c-43a57ded9c19.png" width="600" height="150">
   </p>
+
+# Running individual cases without the script 
+Individual cases can be run by replacing the "Rank#" components in both the "Model testbench (MTB)" and "Plant control" blocks with a constant integer with the desired case id.
+
+![image](https://user-images.githubusercontent.com/115482471/216042998-40570d7a-e577-44c2-8fba-5802bb4188dc.png)
+![image](https://user-images.githubusercontent.com/115482471/216042924-02697007-17c9-4cca-ad3c-0276f148ba98.png)
