@@ -6,7 +6,7 @@ To use it, locate and move the generated RMS (.csv) and/or EMT (.csv and .inf) r
 The config.ini file can be adjusted and contains the following parameters:
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/216980558-8a0319eb-f7db-4991-9bea-540902792226.png" width="950" height="380">
+    <img src="https://user-images.githubusercontent.com/122346803/216980558-8a0319eb-f7db-4991-9bea-540902792226.png" width="700" height="300">
   </p>
 
 
@@ -16,7 +16,7 @@ The config.ini file can be adjusted and contains the following parameters:
 The file figureSetup.csv is used to configure individual plots. Three EMT and RMS signals can be specified in each plot. Names of signals should be as they are in the .csv header for RMS and in the "Desc" attribute of the .inf file for EMT. This file contains the following parameters: 
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/216976627-04eae65f-b159-4d6a-81af-1ee5ad66e3d3.png" width="1100" height="300">
+    <img src="https://user-images.githubusercontent.com/122346803/216976627-04eae65f-b159-4d6a-81af-1ee5ad66e3d3.png" width="730" height="200">
   </p>
 
 # Script Execution and Results
@@ -24,5 +24,5 @@ The file figureSetup.csv is used to configure individual plots. Three EMT and RM
 Execute the script and find the results in the results folder defined in the config.ini file (default: PP-MTB\Plotter\results). The results should look similar to the example below.
 
  <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/216977160-6f93033a-064b-4166-b274-c1ee2b8d8cd7.png" width="1300" height="1000">
+    <img src="https://user-images.githubusercontent.com/122346803/216977160-6f93033a-064b-4166-b274-c1ee2b8d8cd7.png" width="780" height="600">
   </p>
