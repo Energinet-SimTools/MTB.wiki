@@ -2,7 +2,7 @@ Welcome to the PP-MTB wiki!
 
 **PP-MTB** (**P**ower **P**lant and **M**odel **T**est **B**ench) is a Python-based test bench for automation of custom simulations in both PowerFactory and PSCAD with external visualizing of results. The PP-MTB is meant as a tool to help guide facility owners in checking simulation performance of RMS- and EMT-models in regards to the danish grid code and the requirements for simulation models. A set of predefined cases are available with the option to add custom cases or remove exisiting ones.  
 
-_Please take your time and go through the PP-MTB [README](https://github.com/Energinet-AIG/PP-MTB/blob/main/README.md). This contains a lot of information regarding dependencies, contribution, contacts and more._
+_Please take your time and go through the PP-MTB [README](https://github.com/Energinet-AIG/PP-MTB/blob/main/README.md). This contains a lot of information regarding requirements, contribution, contacts and more._
 
 
 # Quickstart Guide
