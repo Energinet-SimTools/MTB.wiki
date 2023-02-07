@@ -64,14 +64,14 @@
   > When referring to the scripts, it is the following three under the PP-MTB folder.
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/213187835-eb92f5e2-5297-4e33-b41f-50036660ef3d.png" width="600" height="200">
+    <img src="https://user-images.githubusercontent.com/122346803/213187835-eb92f5e2-5297-4e33-b41f-50036660ef3d.png" width="500" height="175">
   </p>
 
   > The complete filepath must be defined in the field ‘Script file’ then click the ‘…’ button and navitage to the execute.py script you copied or 
     extracted to a common folder earlier and repeat for the other two scripts as well.
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/213187854-6769e05f-e9e6-450a-947c-2eef0f4f67f5.png" width="900" height="300">
+    <img src="https://user-images.githubusercontent.com/122346803/213187854-6769e05f-e9e6-450a-947c-2eef0f4f67f5.png" width="600" height="200">
   </p>
 
 ***
@@ -92,7 +92,7 @@
   * Pressing Execute, the script does both simulation and plotting of results automatically.
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/213191112-e63a6735-7c76-456e-bbfd-4c249c2239f1.png" width="1000" height="850">
+    <img src="https://user-images.githubusercontent.com/122346803/217183463-93c1b4db-def8-4d8a-b853-b306945fff40.png" width="1000" height="850">
   </p>
 
 # Script Execution Finished
@@ -117,3 +117,14 @@
 
   * The test bench also creates a set of '.csv'-files that can be used with the PP-MTB Plotter to plot the results and optionally compare them with the 
   results from PSCAD. These can also be found in the 'Results' folder.
+
+# Rerunning Cases without new Setup
+
+  If you need to run the simulations again, it is possible to do it quickly without setup of each individual plot again. Simply set the script parameter 
+  "setup" to 0 and execute the script again. Other parameters can also be set to change the run, for example, the parameter "export" toggles whether or 
+  not the plots are exported, the parameter "backup" toggles if a PowerFactory backup will be made and so on.
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/217182157-374fde08-366a-438e-99de-cd4a6d6271e8.png" width="730" height="350">
+  </p>
+
