@@ -92,8 +92,9 @@
   * Pressing Execute, the script does both simulation and plotting of results automatically. 
    
   _NOTE: When executing the script, active variations are consolidated, meaning all changes recorded in the active varitions will be applied to the 
-  Network Data Folder. If you are executing the script with active variations, we suggest you always make a backup you can roll back to, via the 
-  script parameter 'backup'._
+  Network Data Folder. If you are executing the script with active variations, we suggest you always make use of the scripts functionality to create a 
+  backup via the parameter 'backup'. This is one of the reasons the backup-functionality is implemeneted, enabling you to roll back to the version of 
+  your model, created prior to the changes made by the test bench._
 
   <p align="center">
     <img src="https://user-images.githubusercontent.com/122346803/217183463-93c1b4db-def8-4d8a-b853-b306945fff40.png" width="1000" height="850">
