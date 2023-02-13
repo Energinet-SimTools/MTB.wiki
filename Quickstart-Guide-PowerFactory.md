@@ -89,7 +89,11 @@
 
 # Script Execution
 
-  * Pressing Execute, the script does both simulation and plotting of results automatically.
+  * Pressing Execute, the script does both simulation and plotting of results automatically. 
+   
+  _NOTE: When executing the script, active variations are consolidated, meaning all changes recorded in the active varitions will be applied to the 
+  Network Data Folder. If you are using the execute script with active variations, we suggest you always make a backup you can roll back to, via the 
+  script._
 
   <p align="center">
     <img src="https://user-images.githubusercontent.com/122346803/217183463-93c1b4db-def8-4d8a-b853-b306945fff40.png" width="1000" height="850">
