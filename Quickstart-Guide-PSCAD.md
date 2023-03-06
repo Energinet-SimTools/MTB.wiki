@@ -1,5 +1,5 @@
 # System Requirements
-  Developed for PSCAD release 5.0.0.0 (2021/03/04) with Python 3.8.8. 
+  Developed with PSCAD release 5.0.1.0 (2022/05/05) with Python 3.7.2 
 
 
 # Preperation
