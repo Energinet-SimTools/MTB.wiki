@@ -1,5 +1,5 @@
 # System Requirements
-  Developed for PowerFactory 2022 SP3 with Python 3.8.8. Dependencies are listed in requirements.txt and can be installed with the command:
+  Developed with PowerFactory 2022 SP3 with Python 3.8.8. Dependencies are listed in requirements.txt and can be installed with the command:
 
   _python –m pip install –r requirements.txt_
 
