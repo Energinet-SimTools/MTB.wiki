@@ -3,7 +3,7 @@
 
 
 # Preperation
-  * Extract or copy all test bench files and your model into a common folder on your PC.
+  * Extract or copy all test bench files and your model (.pscx-file) into the same common folder on your PC.
 
   <p align="center">
     <img src="https://user-images.githubusercontent.com/122346803/215429426-7e41310a-3574-4d2a-a279-bea10f33193e.png" width="650" height="250">
