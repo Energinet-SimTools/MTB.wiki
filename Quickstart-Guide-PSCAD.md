@@ -1,6 +1,9 @@
 # System Requirements
-  Developed with PSCAD release 5.0.1.0 (2022/05/05) with Python 3.7.2 
-
+Developed with PSCAD release 5.0.1.0 (2022/05/05) with Python 3.7.2 (embedded) Dependent on python packages as specified in requirements.txt <br><br>
+Since the script uses the embedded PSCAD python environment (**for now [#109](https://github.com/Energinet-AIG/PP-MTB/issues/109)**), the external packages cannot be installed and imported in the standard way. The easiest way around this is the following procedure:
+1) Install Python 3.7.2
+2) Install requirements from PSCAD requirements.txt into the python 3.7.2 installation (or a virtual environment). This can be done by executing “python -m pip install -r requirements.txt”.
+3) Adapt the path in line 2 of execute.py so it points to the python 3.7.2 installations site-packages folder. The default path is `C:\Program Files\Python37\Lib\site-packages`.
 
 # Preperation
   * Extract or copy all test bench files and your model (.pscx-file) into the same common folder on your PC.
