@@ -13,13 +13,13 @@ _Please take your time and go through the PP-MTB [README](https://github.com/Ene
   the PP-MTB for both PSCAD and PowerFactory, fill out and use only one of the two._). To get acquainted with this document, follow the quickstart 
   guide below.
 
->  * [Quickstart Excel](https://github.com/Energinet-AIG/PP-MTB/wiki/Quickstart-Guide---Excel)
+>  * [Quickstart Guide Excel](https://github.com/Energinet-AIG/PP-MTB/wiki/Quickstart-Guide-Excel)
 
   Once 'TestCases.xlsx' is filled out with model-specific information, you can use the test bench for PowerFactory and/or PSCAD. Follow the quickstart 
   guides for either below.
 
->  * [Quickstart PowerFactory](https://github.com/Energinet-AIG/PP-MTB/wiki/Quickstart-Guide-PowerFactory)
->  * [Quickstart PSCAD](https://github.com/Energinet-AIG/PP-MTB/wiki/Quickstart-Guide-PSCAD)
+>  * [Quickstart Guide PowerFactory](https://github.com/Energinet-AIG/PP-MTB/wiki/Quickstart-Guide-PowerFactory)
+>  * [Quickstart Guide PSCAD](https://github.com/Energinet-AIG/PP-MTB/wiki/Quickstart-Guide-PSCAD)
 
   After running the PP-MTB for PowerFactory and/or PSCAD, you can use the Plotter tool to plot the results. Follow the quickstart guide below.
 
