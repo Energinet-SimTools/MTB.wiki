@@ -1,6 +1,6 @@
 # Overview
 
-TestCases.xlsx is used as the model-independent toolbox interface for you to input model-specific information and setup of cases. The file contains **XX** premade cases used by Energinet to review models, with the option to add or disable cases as needed. TestCases.xlsx consists of the following sheets that are all explained in depth in the coming sections:
+TestCases.xlsx is used as the model-independent toolbox interface for you to input model-specific information and setup the different cases. The file contains **XX** premade cases used by Energinet to review models, with the option to add or disable cases as needed. TestCases.xlsx consists of the following sheets that are all explained in depth in the coming sections:
 * Input
 * Area values
 * Cases
@@ -20,29 +20,35 @@ TestCases.xlsx is used as the model-independent toolbox interface for you to inp
   <br/>
     &emsp;- min, corresponding to the minimum short-circuit level
   <br/>
-    &emsp;- tuning, corresponding to an intermediate short-circuit level between the minimum and the maximum short-circuit level
+    &emsp;- tuning, corresponding to an intermediate short-circuit level between the minimum and the maximum short-circuit level. If you wish not to use these tuning parameters leaving them blank will result in the PP-MTB omitting them from the simulation.  
   <br/>
     &emsp;- max, corresponding to the maximum short-circuit level
   <br/>
-    The SCR- and X/R tuning are used to evaluate the model's voltage control mode during a more usual operation scenario.
+    The SCR- and X/R tuning are used to evaluate the model's voltage control mode during a more usual operation scenario. (mere forklaring måske?)
 <br/> <br/> <br/> <br/>
     PSCAD Timestep and Volley are PSCAD-specific. 
   <br/>
-    The Volley dictates how many parallel simulations can be run at a time for PSCAD.
+    The Volley dictates how many parallel simulations can be run at a time for PSCAD. (Er dette noget e skal tænke over ift. deres egen computers ydeevne/processorkraft (hvis det er de rigtige ord?)?)
 <br/> <br/> <br/> <br/> <br/>
     The inputs below the red line are all settings of the park voltage- and frequency protection.
   <br/>
-    These are used in specific predefined cases to evaluate if the modeled protection and if it corresponds to the input settings.
+    These are used in specific predefined cases to evaluate the modeled protection and if it corresponds to the input settings.
 
 </p>
 <br clear="left"/>
 
 # Area values
+<img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/84ad5edd-d2ba-4240-89e2-90caa9a2c917" align="left" width="700" height="700">
 
+<p align="left">
+<br/>
+The Area sheet contains the specific data for the two connection areas in Denmark. In the selected column you can see what area you have picked from the drop-down selection in the "Input" sheet by the "Area" row and based on the voltage values given the relevant column in the "Area" sheet is selected. 
+</p>
+<br clear="left"/>
 
 # Cases
 <p align="left">
-  <img src="https://user-images.githubusercontent.com/122346803/221857907-a9e9b973-a263-4f9d-a31d-c2801cb18da2.png" width="500" height="40">
+  <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/5d45c2f8-78ef-4970-9383-1e8413a41c82" width="500" height="40">
 </p>
 
 The Cases sheet contains data to setup each case. Rows represent individual cases and the columns specify the setup of each of those cases. More rows can be added to run user-defined cases. 
