@@ -1,6 +1,6 @@
 # Overview
 
-TestCases.xlsx are used as the model-independent toolbox interface for you to input model-specific information and setup of cases. The file contains **XX** premade cases used by Energinet to review models, with the option to add or disable cases as needed. TestCases.xlsx consist of the following sheets that are all explained in depth on the coming sections:
+TestCases.xlsx is used as the model-independent toolbox interface for you to input model-specific information and setup of cases. The file contains **XX** premade cases used by Energinet to review models, with the option to add or disable cases as needed. TestCases.xlsx consists of the following sheets that are all explained in depth in the coming sections:
 * Input
 * Area values
 * Cases
@@ -10,29 +10,29 @@ TestCases.xlsx are used as the model-independent toolbox interface for you to in
 <img src="https://github.com/Energinet-AIG/PP-MTB/assets/122346803/15cd4815-45e7-4acb-8f14-d472e7777b10" align="left" width="506" height="850">
 <p align="left">
 <br/> 
-    Th project name must not contain any spaces as this causes an error in the plotter python script as it cannot find the output files. 
-<br/>
     The Input sheet is your interface to input model-specific information. 
 <br/> <br/>
     Most of the inputs are pretty self-explanatory.
+<br/> <br/>
+    The project name must not contain any spaces as this causes an error in the plotter Python script as it cannot find the output files. 
 <br/> <br/> <br/>
     There are three types of SCR and corresponding X/R-ratios:
   <br/>
-    &emsp;- min, corresponding to the minimuim short-circuit level
+    &emsp;- min, corresponding to the minimum short-circuit level
   <br/>
-    &emsp;- tuning, corresponding to an intermediate short-circuit level between the minimum and <br/> &emsp;&ensp; the maximum short-circuit level
+    &emsp;- tuning, corresponding to an intermediate short-circuit level between the minimum and the maximum short-circuit level
   <br/>
     &emsp;- max, corresponding to the maximum short-circuit level
   <br/>
-    The SCR- and X/R tuning are used to evaluate the models voltage control mode during a more usual operation scenario.
+    The SCR- and X/R tuning are used to evaluate the model's voltage control mode during a more usual operation scenario.
 <br/> <br/> <br/> <br/>
-    PSCAD Timestep and Volley are PSCAD specific. 
+    PSCAD Timestep and Volley are PSCAD-specific. 
   <br/>
     The Volley dictates how many parallel simulations can be run at a time for PSCAD.
 <br/> <br/> <br/> <br/> <br/>
     The inputs below the red line are all settings of the park voltage- and frequency protection.
   <br/>
-    These are used in specific predefined cases to evaluate if the modelled protection and if it corresponds to the input settings.
+    These are used in specific predefined cases to evaluate if the modeled protection and if it corresponds to the input settings.
 
 </p>
 <br clear="left"/>
