@@ -10,6 +10,8 @@ TestCases.xlsx are used as the model-independent toolbox interface for you to in
 <img src="https://github.com/Energinet-AIG/PP-MTB/assets/122346803/15cd4815-45e7-4acb-8f14-d472e7777b10" align="left" width="506" height="850">
 <p align="left">
 <br/> 
+    Th project name must not contain any spaces as this causes an error in the plotter python script as it cannot find the output files. 
+<br/>
     The Input sheet is your interface to input model-specific information. 
 <br/> <br/>
     Most of the inputs are pretty self-explanatory.
