@@ -1,0 +1,140 @@
+# System Requirements
+  Developed with PowerFactory 2022 SP3 with Python 3.8.8. Dependencies are listed in requirements.txt and can be installed by entering the command:
+
+  _python –m pip install –r requirements.txt_
+
+In the PC command window. 
+
+# Preperation
+  * Extract or copy all test bench files and your model into a common folder on your PC and make a subfolder for Results and measurement files used later on. 
+**opdater billede med measurements folder**
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213179034-d22f89a9-37f1-4740-96fb-30d36647b9d2.png" width="550" height="250">
+  </p>
+
+
+***
+
+  * Fill in the model-specific information of the ‘Input’ sheet in the ‘TestCases.xlsx’ file.
+
+**opdater billede**
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213180821-fe34d1c5-56c0-4f8c-9ade-f4de46e6e821.png" width="1000" height="350">
+  </p>
+
+
+# Model Setup in PowerFactory
+  * Right-click the Network Data folder in your PowerFactory model and Import PP-MTB.pfd from the common folder.
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213182405-ca6c8813-d237-441d-9eac-67473fb828e7.png" width="300" height="300">
+    <img src="https://user-images.githubusercontent.com/122346803/213182438-877837ba-5d7b-4f09-91b4-604c6ef046c1.png" width="500" height="300">
+  </p>
+
+  _NOTE: The project must be inactive to import using this method._
+
+***
+  
+  * Activate the PP-MTB grid.
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213184378-fd677398-0682-4d44-8d6b-5a34219b9e64.png" width="300" height="300">
+  </p>
+
+***
+
+  * Replace the external grid with PP-MTB.
+
+  > Deactivate the existing external grid, as well as any linked dynamic control used for the external grid, by leaving it Out of Service. Do this by 
+    selecting the elements and marking them as Out of Service.
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213185351-b4a62bc2-c7b9-49ef-8a5b-4ea954be0bf0.png" width="700" height="250">
+  </p>
+
+  > Connect the cubicle at POC, formerly used for the external grid, to the element ”meas.ElmSind”. Copy the cubicle from the busbar used for the 
+    external grid (Ctrl+C) and then paste the cubicle to the element ”meas.ElmSind”, Terminal j.
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213185714-d5c09d3a-75c6-4261-bd79-1174a13d1b4c.png" width="550" height="300">
+    <img src="https://user-images.githubusercontent.com/122346803/213185739-73f81b20-852e-4e7b-80cc-d20e2777f297.png" width="550" height="300">
+  </p>
+
+***
+
+  * Define a path in the scripts to point to the actual python scripts in the common folder with the matching name (e.g. execute.ComPython = execute.py).
+
+  > When referring to the scripts, it is the following three under the PP-MTB folder.
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213187835-eb92f5e2-5297-4e33-b41f-50036660ef3d.png" width="500" height="175">
+  </p>
+
+  > The complete filepath must be defined in the field ‘Script file’ then click the ‘…’ button and navitage to the execute.py script you copied or 
+    extracted to a common folder earlier and repeat for the other two scripts as well.
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213187854-6769e05f-e9e6-450a-947c-2eef0f4f67f5.png" width="600" height="200">
+  </p>
+
+***
+
+  * Setup the execute.ComPython script Basic Options.
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213186904-d5fd2d1d-a361-42af-8795-1af39b038de8.png" width="1000" height="850">
+  </p>
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213187269-b4420aa9-2ccf-4248-992f-34dad1f68c68.png" width="900" height="550">
+  </p>
+
+
+# Script Execution
+
+  * Pressing Execute, the script does both simulation and plotting of results automatically. 
+   
+  _NOTE: When executing the script, active variations are consolidated, meaning all changes recorded in the active varitions will be applied to the 
+  Network Data Folder. If you are executing the script with active variations, we suggest you always make use of the scripts functionality to create a 
+  backup via the parameter 'backup'. This is one of the reasons the backup-functionality is implemeneted, enabling you to roll back to the version of 
+  your model, created prior to the changes made by the test bench._
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/217183463-93c1b4db-def8-4d8a-b853-b306945fff40.png" width="1000" height="850">
+  </p>
+
+# Script Execution Finished
+
+  * When the script is finished the output window should look like the snapshot below, with the text ”Python Script ‘execute’ succesfully executed” at 
+    the bottom.
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213193114-ce3c2985-3208-47c3-bd31-c084bbad1e2b.png" width="800" height="250">
+  </p>
+
+***
+
+  * All results from the simulations are exported to the 'Results' folder as seen below, each with a unique ID to match the study case, for a total of 32 
+    if all cases are run. All simulations can also be reviewed in PowerFactory through the 32 study cases created by the test bench. 
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213193933-cde39d60-3eec-46f7-812a-d43edee69975.png" width="550" height="300" 
+    align="top">
+    <img src="https://user-images.githubusercontent.com/122346803/213193918-4fa13376-99a7-414e-89ad-3441e058e8ab.png" width="450" height="450">
+  </p>
+
+  * The test bench also creates a set of '.csv'-files that can be used with the PP-MTB Plotter to plot the results and optionally compare them with the 
+  results from PSCAD. These can also be found in the 'Results' folder.
+
+# Rerunning Cases without new Setup
+
+  If you need to run the simulations again, it is possible to do it quickly without setup of each individual plot again. Simply set the script parameter 
+  "setup" to 0 and execute the script again. Other parameters can also be set to change the run, for example, the parameter "export" toggles whether or 
+  not the plots are exported, the parameter "backup" toggles if a PowerFactory backup will be made and so on.
+
+  <p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/217182157-374fde08-366a-438e-99de-cd4a6d6271e8.png" width="730" height="350">
+  </p>
+
