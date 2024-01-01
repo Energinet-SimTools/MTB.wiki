@@ -18,10 +18,8 @@ In the PC command window.
 
   * Fill in the model-specific information of the ‘Input’ sheet in the ‘TestCases.xlsx’ file.
 
-**opdater billede**
-
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/213180821-fe34d1c5-56c0-4f8c-9ade-f4de46e6e821.png" width="1000" height="350">
+<img width="300" alt="image" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/4aa4989b-5f8e-416f-980a-a8f8739aee17">
   </p>
 
 
