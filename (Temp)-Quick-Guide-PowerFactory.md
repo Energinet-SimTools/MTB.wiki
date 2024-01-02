@@ -100,7 +100,7 @@ In the PC command window.
   your model, created prior to the changes made by the test bench._
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/217183463-93c1b4db-def8-4d8a-b853-b306945fff40.png" width="1000" height="850">
+<img width="1000" alt="execute" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/194335ad-04c3-495c-8693-8a26df20f246">
   </p>
 
 # Script Execution Finished
