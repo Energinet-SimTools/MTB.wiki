@@ -82,11 +82,11 @@ In the PC command window.
   * Setup the execute.ComPython script Basic Options.
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/213186904-d5fd2d1d-a361-42af-8795-1af39b038de8.png" width="1000" height="850">
+   <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/5d612b9a-bcfb-4a85-98fa-2b1d96b64911" width="700">
   </p>
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/213187269-b4420aa9-2ccf-4248-992f-34dad1f68c68.png" width="900" height="550">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/fb6a736b-464d-49e0-a2e7-b294309842c5" width="600">
   </p>
 
 
@@ -100,7 +100,7 @@ In the PC command window.
   your model, created prior to the changes made by the test bench._
 
   <p align="center">
-<img width="1000" alt="execute" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/194335ad-04c3-495c-8693-8a26df20f246">
+<img width="700" alt="execute" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/a10b1990-a1a3-4ca0-b535-5e178a73a78e">
   </p>
 
 # Script Execution Finished
@@ -133,6 +133,7 @@ In the PC command window.
   not the plots are exported, the parameter "backup" toggles if a PowerFactory backup will be made and so on.
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/217182157-374fde08-366a-438e-99de-cd4a6d6271e8.png" width="730" height="350">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/8f2f7d28-f767-415a-b41e-26494e0d1aee" height="600">
   </p>
+
 
