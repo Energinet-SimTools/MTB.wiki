@@ -1,26 +1,30 @@
 # System Requirements
-  Developed with PowerFactory 2022 SP3 with Python 3.8.8. Dependencies are listed in requirements.txt and can be installed by entering the command:
+  _Developed with PowerFactory 2022 SP3 with Python 3.8.8. Dependencies are listed in requirements.txt and can be installed by entering the command:_
 
   _python –m pip install –r requirements.txt_
 
-In the PC command window. 
+_In the PC command window._ **Is this still the case?**
 
 # Preperation
-  * Extract or copy all test bench files and your model into a common folder on your PC and make a subfolder for Results and measurement files used later on. 
-**opdater billede med measurements folder**
+  * Extract or copy all test bench files and your model into a common folder on your PC and make a subfolder for Results and Measurement files used later on. 
+
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/213179034-d22f89a9-37f1-4740-96fb-30d36647b9d2.png" width="550" height="250">
+    <img width="550" alt="folder" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/9a722185-3e10-495d-acaa-2578a45412a3">
   </p>
+
 
 
 ***
 
-  * Fill in the model-specific information of the ‘Input’ sheet in the ‘TestCases.xlsx’ file.
+  * Fill in the model-specific information of the ‘Settings’ sheet in the ‘TestCases.xlsx’ file.
 
   <p align="center">
-<img width="300" alt="image" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/4aa4989b-5f8e-416f-980a-a8f8739aee17">
-  </p>
+ 
+<img width="700" alt="excel_settings" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/144cb08f-ce37-4f05-beb0-4e9ab864e41f">
+
+
+ </p>
 
 
 # Model Setup in PowerFactory
@@ -28,7 +32,8 @@ In the PC command window.
 
   <p align="center">
     <img src="https://user-images.githubusercontent.com/122346803/213182405-ca6c8813-d237-441d-9eac-67473fb828e7.png" width="300" height="300">
-    <img src="https://user-images.githubusercontent.com/122346803/213182438-877837ba-5d7b-4f09-91b4-604c6ef046c1.png" width="500" height="300">
+    <img width="765" alt="PF_import" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/380c51ce-a0a2-4305-a09e-7f597a2dd37b">
+
   </p>
 
   _NOTE: The project must be inactive to import using this method._
@@ -61,7 +66,7 @@ In the PC command window.
   </p>
 
 ***
-
+**---------Ændring mangler nedefter 13/02---------**
   * Define a path in the scripts to point to the actual python scripts in the common folder with the matching name (e.g. execute.ComPython = execute.py).
 
   > When referring to the scripts, it is the following three under the PP-MTB folder.
