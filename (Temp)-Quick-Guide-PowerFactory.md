@@ -67,6 +67,17 @@ _In the PC command window._ **Is this still the case?**
 
 ***
 **---------Ændring mangler nedefter 13/02---------**
+**---------Nye ændringer, ikke gennemtjekket------**
+
+* Connect the reactive- and active power controllers to the MTB... how to do that:
+
+> Open the MTB composite frame (this can be done by selecting "Mark in Graphic") and in the "User blocks" area insert the PPC active- and reactive power control block types.
+
+  <p align="center">
+<img width="1200" alt="MTB_Type" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/dbbe3835-306a-4615-a3d3-c049e4774aa0">
+</p>
+
+
   * Define a path in the scripts to point to the actual python scripts in the common folder with the matching name (e.g. execute.ComPython = execute.py).
 
   > When referring to the scripts, it is the following three under the PP-MTB folder.
