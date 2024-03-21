@@ -23,6 +23,14 @@ _In the PC command window._ **Is this still the case?**
  
 <img width="700" alt="excel_settings" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/144cb08f-ce37-4f05-beb0-4e9ab864e41f">
 
+ </p>
+
+***
+  * Edit the config.ini file in PP-MTB folder by including a path to the testcases excel sheet (if you have not placed this sheet within the PP-MTB folder) and likewise for the results folder.
+
+  <p align="center">
+ 
+<img width="1100" alt="excel_settings" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/21d0c8a6-91e3-4859-b288-66543a4ed800">
 
  </p>
 
@@ -69,13 +77,32 @@ _In the PC command window._ **Is this still the case?**
 **---------Ændring mangler nedefter 13/02---------**
 **---------Nye ændringer, ikke gennemtjekket------**
 
-* Connect the reactive- and active power controllers to the MTB... how to do that:
+* Connect the reactive- and active power controllers from the model PPC to the MTB... how to do that:
 
 > Open the MTB composite frame (this can be done by selecting "Mark in Graphic") and in the "User blocks" area insert the PPC active- and reactive power control block types.
 
   <p align="center">
-<img width="1200" alt="MTB_Type" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/dbbe3835-306a-4615-a3d3-c049e4774aa0">
+<img width="1200" alt="MTB_Type_edit" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/646b73cd-71be-4464-84e3-ded4a5670c5d">
 </p>
+
+> Select the controller type to place in the MTB Slot by selecting the slot and selecting the type from the model library. 
+> Hereafter, manually change the signal wiring to connect the setpoints for P, Q, U, and PF controls to their respective inputs in the P- and Q-control blocks with signals from the plant references (circled in pink).
+
+<p align="center">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/74bd099e-cf38-4f7b-92aa-3f36016f8235" width="500">
+    <img width="765" alt="pq_connect" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/11241761-4ec0-45b3-a7ee-f33630f37d86">
+
+  </p>
+
+***
+* Add the ElmDsl models for the P- and Q-control at the bottom of the Net Elements in the MTB composite model "MTB.ElmComp"
+
+ <p align="center">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/883c3064-bf03-41da-a6eb-b43b655c824d" width="700">
+  </p>
+
+
+**-------- Newest Edits 21/03 --------**
 
 
   * Define a path in the scripts to point to the actual python scripts in the common folder with the matching name (e.g. execute.ComPython = execute.py).
@@ -152,4 +179,7 @@ _In the PC command window._ **Is this still the case?**
     <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/8f2f7d28-f767-415a-b41e-26494e0d1aee" height="600">
   </p>
 
+# Common mistakes
+
+  * Make sure that the P- and Q-control blocks are from the PPC and not from i.e. an inverter 
 
