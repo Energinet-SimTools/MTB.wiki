@@ -14,7 +14,6 @@ _In the PC command window._ **Is this still the case?**
   </p>
 
 
-
 ***
 
   * Fill in the model-specific information of the ‘Settings’ sheet in the ‘TestCases.xlsx’ file.
@@ -27,6 +26,7 @@ _In the PC command window._ **Is this still the case?**
 
 ***
   * Edit the config.ini file in PP-MTB folder by including a path to the testcases excel sheet (if you have not placed this sheet within the PP-MTB folder) and likewise for the results folder.
+  > It is also possible to edit in the number of parallel computations, default value is 8.
 
   <p align="center">
  
@@ -48,18 +48,16 @@ _In the PC command window._ **Is this still the case?**
 
 ***
   
-  * Activate the PP-MTB grid.
+  1. Activate the PP-MTB grid and replace the external grid with PP-MTB.
 
-  <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/213184378-fd677398-0682-4d44-8d6b-5a34219b9e64.png" width="300" height="300">
+<p align="center">
+    <img src="https://user-images.githubusercontent.com/122346803/213184378-fd677398-0682-4d44-8d6b-5a34219b9e64.png" width="400">
+    <img width="700" alt="pq_connect" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/29184c94-76ae-430e-9a26-b984be9284e5">
   </p>
 
 ***
 
-  * Replace the external grid with PP-MTB.
-
-  > Deactivate the existing external grid, as well as any linked dynamic control used for the external grid, by leaving it Out of Service. Do this by 
-    selecting the elements and marking them as Out of Service.
+  > Remember to deactivate the existing external grid, as well as any linked dynamic control used for the external grid, by leaving it Out of Service. Do this by selecting the elements and marking them as Out of Service.
 
   <p align="center">
     <img src="https://user-images.githubusercontent.com/122346803/213185351-b4a62bc2-c7b9-49ef-8a5b-4ea954be0bf0.png" width="700" height="250">
@@ -74,8 +72,6 @@ _In the PC command window._ **Is this still the case?**
   </p>
 
 ***
-**---------Ændring mangler nedefter 13/02---------**
-**---------Nye ændringer, ikke gennemtjekket------**
 
 * Connect the reactive- and active power controllers from the model PPC to the MTB... how to do that:
 
@@ -89,8 +85,8 @@ _In the PC command window._ **Is this still the case?**
 > Hereafter, manually change the signal wiring to connect the setpoints for P, Q, U, and PF controls to their respective inputs in the P- and Q-control blocks with signals from the plant references (circled in pink).
 
 <p align="center">
-    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/74bd099e-cf38-4f7b-92aa-3f36016f8235" width="500">
-    <img width="765" alt="pq_connect" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/11241761-4ec0-45b3-a7ee-f33630f37d86">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/74bd099e-cf38-4f7b-92aa-3f36016f8235" width="470">
+    <img width="705" alt="pq_connect" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/11241761-4ec0-45b3-a7ee-f33630f37d86">
 
   </p>
 
@@ -101,50 +97,64 @@ _In the PC command window._ **Is this still the case?**
     <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/883c3064-bf03-41da-a6eb-b43b655c824d" width="700">
   </p>
 
+ 3. Edit the Initializer_script.ComDpl DPL script 
+  > Add the Pcontrol and Qcontrol from the PPC to the external elements columns. 
 
-**-------- Newest Edits 21/03 --------**
-
-
-  * Define a path in the scripts to point to the actual python scripts in the common folder with the matching name (e.g. execute.ComPython = execute.py).
-
-  > When referring to the scripts, it is the following three under the PP-MTB folder.
-
-  <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/213187835-eb92f5e2-5297-4e33-b41f-50036660ef3d.png" width="500" height="175">
+<p align="center">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/7f29b053-021a-4aa2-a9c7-fa9a65c0ea15" width="700" >
   </p>
 
-  > The complete filepath must be defined in the field ‘Script file’ then click the ‘…’ button and navitage to the execute.py script you copied or 
-    extracted to a common folder earlier and repeat for the other two scripts as well.
+ * Go to the "Script" tap in the "Initializer_script" and edit the Qcontrol parameters so that they correspond to the values in the model PPC. If the control values correspond to 1, 2, and 3 (in that order) nothing needs changing and the script should look like the picture on the left-hand side. If changes need to be made do as shown on the right-hand side:
 
-  <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/213187854-6769e05f-e9e6-450a-947c-2eef0f4f67f5.png" width="600" height="200">
+<p align="center">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/cf750f68-72c3-4964-b711-19ca87dd01ae" width="600">
+    <img width="600" alt="pq_connect" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/eecb28f6-df53-4bdf-9709-421f5fcdfc1f">
+
   </p>
 
-***
+**The next step can be done in two ways**
 
-  * Setup the execute.ComPython script Basic Options.
+ * To initialize the testbench the first method is to use the initializer_qdsl.ElmQdsl. The Qdsl script is located in the MTB composite frame folder. It is put out of service and it should be "put in service" before running the test bench.
 
-  <p align="center">
-   <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/5d612b9a-bcfb-4a85-98fa-2b1d96b64911" width="700">
+<p align="center">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/cecced4b-e0c5-4786-a4d5-b1068455f856" width="600">
   </p>
 
-  <p align="center">
-    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/fb6a736b-464d-49e0-a2e7-b294309842c5" width="600">
+ * Choose a script type from the MTB library that best fit the setup of the park model and fill in the data that is not "Set by Script" 
+
+<p align="center">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/567017a6-dd1c-4c31-8de0-9db7fb119cc9" width="800">
   </p>
 
+ * Got to the load flow tap in the script and connect the respective network elements e.g. the park inverter (setting up the simplified model).
+
+<p align="center">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/845d6c69-cc40-4622-a7f6-5d219a0f9fce" width="800">
+  </p>
+
+**If this method causes problems the other method is explained below**
+
+**----Will be added later 29/03----**
+
+ * Lastly, edit the "execute.ComPython" script by selecting the python script "execute_pf.py" in the script tab.
+  > The complete filepath must be defined in the field ‘Script file’. You can click the ‘…’ button and navitage to the execute_pf.py script.
+
+<p align="center">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/f32c298d-9368-4f8c-94ae-685aa8c25684" width="800">
+  </p>
+
+>OBS: There might be some issues with the script while setting up the plots and exporting the result files. To fix this, go to Tools > User Settings > Parallel Computing > Advanced. In this tab check the box "Transfer complete project to all processes".
+
+<p align="center">
+    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/03844db2-4c6a-4aaa-840d-95ec6da96c3c" width="600">
+  </p>
 
 # Script Execution
 
   * Pressing Execute, the script does both simulation and plotting of results automatically. 
    
   _NOTE: When executing the script, active variations are consolidated, meaning all changes recorded in the active varitions will be applied to the 
-  Network Data Folder. If you are executing the script with active variations, we suggest you always make use of the scripts functionality to create a 
-  backup via the parameter 'backup'. This is one of the reasons the backup-functionality is implemeneted, enabling you to roll back to the version of 
-  your model, created prior to the changes made by the test bench._
-
-  <p align="center">
-<img width="700" alt="execute" src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/a10b1990-a1a3-4ca0-b535-5e178a73a78e">
-  </p>
+  Network Data Folder. 
 
 # Script Execution Finished
 
@@ -157,8 +167,7 @@ _In the PC command window._ **Is this still the case?**
 
 ***
 
-  * All results from the simulations are exported to the 'Results' folder as seen below, each with a unique ID to match the study case, for a total of 32 
-    if all cases are run. All simulations can also be reviewed in PowerFactory through the 32 study cases created by the test bench. 
+  * All results from the simulations are exported to the 'Results' folder as seen below, each with a unique ID to match the study case. All simulations can also be reviewed in PowerFactory through the study cases created by the test bench. 
 
   <p align="center">
     <img src="https://user-images.githubusercontent.com/122346803/213193933-cde39d60-3eec-46f7-812a-d43edee69975.png" width="550" height="300" 
@@ -169,15 +178,6 @@ _In the PC command window._ **Is this still the case?**
   * The test bench also creates a set of '.csv'-files that can be used with the PP-MTB Plotter to plot the results and optionally compare them with the 
   results from PSCAD. These can also be found in the 'Results' folder.
 
-# Rerunning Cases without new Setup
-
-  If you need to run the simulations again, it is possible to do it quickly without setup of each individual plot again. Simply set the script parameter 
-  "setup" to 0 and execute the script again. Other parameters can also be set to change the run, for example, the parameter "export" toggles whether or 
-  not the plots are exported, the parameter "backup" toggles if a PowerFactory backup will be made and so on.
-
-  <p align="center">
-    <img src="https://github.com/Energinet-AIG/PP-MTB/assets/150188403/8f2f7d28-f767-415a-b41e-26494e0d1aee" height="600">
-  </p>
 
 # Common mistakes
 
