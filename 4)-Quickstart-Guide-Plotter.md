@@ -1,12 +1,14 @@
 # Preperation
 
-The PP-MTB plotter is a simple tool that allows plotting of generated RMS and EMT results. 
+The MTB Plotter is a tool that allows plotting of the generated RMS and EMT results. 
 
-To use it, locate and move the generated RMS (.csv) and/or EMT (.csv and .inf) data to the subfolders of the PP-MTB plotter folder. 
+The tool is located in the folder "plotter" which includes the main script "plotter.py", subscripts, a figure setup file and a configuration file. 
+
+move the generated RMS (.csv) and/or EMT (.csv and .inf) data to the subfolders of the PP-MTB plotter folder. 
 The config.ini file can be adjusted and contains the following parameters:
 
   <p align="center">
-    <img src="https://user-images.githubusercontent.com/122346803/216980558-8a0319eb-f7db-4991-9bea-540902792226.png" width="700" height="300">
+    <img src="https://github.com/user-attachments/assets/ced66f8c-db1a-4009-9441-6dc769a9af29" width="900" height="440">
   </p>
 
 Keep in mind, that paths under the section header "[Simulation data paths]" can be appended to if needed, simply add a new line matching the folder containing data you want plotted.
