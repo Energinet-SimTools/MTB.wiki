@@ -8,6 +8,10 @@ Welcome to the MTB wiki,
 
 _Please take your time and go through the MTB [README](https://github.com/Energinet-AIG/MTB/blob/main/README.md). This contains a lot of information regarding requirements, contribution, contacts and more._
 
+<p align="center">
+<img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="1100" height="300">
+</p>
+
 
 # Quickstart Guides
   To get started, make use of the quickstart guides below to setup and run the MTB in both PowerFactory and PSCAD.
