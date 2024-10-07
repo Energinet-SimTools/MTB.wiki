@@ -6,12 +6,12 @@ Welcome to the MTB wiki,
 
 **MTB** (**M**odel **T**est **B**ench) is a test bench for automation of custom simulations in both PowerFactory and PSCAD with external visualizing of results. The MTB is meant as a tool to help guide facility owners in checking simulation and plant performance of RMS- and EMT-models in the context of the danish grid code and the requirements for simulation models. Three sets of predefined cases are available based on the RfG (Requirements for Generators), DCC (Demand Connection Code) and unit-testing, with the option to add custom cases for further testing. The cases will differ depending on the nominal power of the plant and the voltage level to match the cases with either a DSO- or a TSO-connection. 
 
-_Please take your time and go through the MTB [README](https://github.com/Energinet-AIG/MTB/blob/main/README.md). This contains a lot of information regarding requirements, contribution, contacts and more._
 
 <p align="center">
 <img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="800" height="210">
 </p>
 
+_Please take your time and go through the MTB [README](https://github.com/Energinet-AIG/MTB/blob/main/README.md). This contains a lot of information regarding requirements, contribution, contacts and more._
 
 # Quickstart Guides
   To get started, make use of the quickstart guides below to setup and run the MTB in both PowerFactory and PSCAD.
