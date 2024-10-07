@@ -8,7 +8,7 @@ move the generated RMS (.csv) and/or EMT (.csv and .inf) data to the subfolders 
 The config.ini file can be adjusted and contains the following parameters:
 
   <p align="center">
-    <img src="https://github.com/user-attachments/assets/ced66f8c-db1a-4009-9441-6dc769a9af29" width="900" height="440">
+    <img src="https://github.com/user-attachments/assets/ced66f8c-db1a-4009-9441-6dc769a9af29">
   </p>
 
 Keep in mind, that paths under the section header "[Simulation data paths]" can be appended to if needed, simply add a new line matching the folder containing data you want plotted.
