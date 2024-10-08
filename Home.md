@@ -18,15 +18,15 @@ _Please take your time and go through the MTB [README](https://github.com/Energi
 
   The 'testcases.xlsx' document should be configured firstly, for a description of this configuration, follow the quickstart guide below.
 
->  * [Quickstart Guide Excel](https://github.com/Energinet-AIG/MTB/wiki/1)-Quickstart-Guide-Excel)
+>  * [Quickstart Guide Excel](https://github.com/Energinet-AIG/MTB/wiki/1.-Quickstart-Guide-Excel)
 
   After 'testcases.xlsx' is configured with model-specific information continue by setting up the test bench for PowerFactory and/or PSCAD. 
   Follow the quickstart guides for either below.
 
->  * [Quickstart Guide PowerFactory](https://github.com/Energinet-AIG/MTB/wiki/2)-Quickstart-Guide-PowerFactory)
->  * [Quickstart Guide PSCAD](https://github.com/Energinet-AIG/MTB/wiki/3)-Quickstart-Guide-PSCAD)
+>  * [Quickstart Guide PowerFactory](https://github.com/Energinet-AIG/MTB/wiki/2.-Quickstart-Guide-PowerFactory)
+>  * [Quickstart Guide PSCAD](https://github.com/Energinet-AIG/MTB/wiki/3.-Quickstart-Guide-PSCAD)
 
   After running the MTB in PowerFactory and/or PSCAD, you can make use of the integrated Plotter tool for plotting the results. 
   Follow the quickstart guide below.
 
-> * [Quickstart Plotter](https://github.com/Energinet-AIG/MTB/wiki/4)-Quickstart-Guide-Plotter)
+> * [Quickstart Plotter](https://github.com/Energinet-AIG/MTB/wiki/4.-Quickstart-Guide-Plotter)
