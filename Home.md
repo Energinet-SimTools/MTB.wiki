@@ -22,6 +22,9 @@ _Please take your time and go through the MTB [README](https://github.com/Energi
 >  * [Quickstart Guide PowerFactory](https://github.com/Energinet-AIG/MTB/wiki/2.-Quickstart-Guide-PowerFactory)
 >  * [Quickstart Guide PSCAD](https://github.com/Energinet-AIG/MTB/wiki/3.-Quickstart-Guide-PSCAD)
 
+_**Note:** An example setup of the MTB for both PowerFactory and PSCAD can be found in the folder [setup_examples](https://github.com/Energinet-AIG/MTB/tree/main/setup_examples). These are purely examples to showcase the setup of the MTB and the models used are not in any way representative of a compliant model or plant._
+
+
   After running the MTB in PowerFactory and/or PSCAD, you can make use of the integrated Plotter tool for plotting the results. 
   Follow the quickstart guide below.
 
