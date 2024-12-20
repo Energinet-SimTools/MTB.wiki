@@ -7,7 +7,7 @@ Welcome to the MTB wiki,
 <img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="800" height="210">
 </p>
 
-_Please take your time and go through the MTB [README](https://github.com/Energinet-AIG/MTB/blob/main/README.md). This contains a lot of information regarding requirements, contribution, contacts and more._
+_**Note:** It is not a requirement to utilize the MTB when delivering models to Energinet, the use of the tool does not ensure or guarantee a model's compliance with the requirements neither; the tool is available for public use to investigate model compliance, but it is still the responsibilty of the plant owner, that models are compliant with the requirements applicable at any time and not with the tool itself. Please take your time and go through the MTB [README](https://github.com/Energinet-AIG/MTB/blob/main/README.md). This contains a lot of information regarding requirements, contribution, contacts and more._
 
 # Quickstart Guides
   To get started, make use of the quickstart guides below to setup and run the MTB in both PowerFactory and PSCAD.
