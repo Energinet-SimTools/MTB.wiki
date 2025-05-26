@@ -30,22 +30,33 @@ _**Note:** An example setup of the MTB for both PowerFactory and PSCAD can be fo
 
 > * [Quickstart Plotter](https://github.com/Energinet-AIG/MTB/wiki/4.-Quickstart-Guide-Plotter)
 
-# Utility Scripts
+# Utility Python Scripts
 
-A number of utility scripts were added to the MTB to assist with model evaluation. They are:
+A number of utility python scripts were added to the MTB to assist with model evaluation. They are:
 
 ## Get and compare cable and transformer data between PowerFactory and PSCAD
 * PowerFactory wrapper – ”Get Component Data.pfd” 
-* External Python scripts – ”get_component_data_from_powerfactory.py” & ”compare_component_data_with_pscad.py”
+* Python scripts – ”get_component_data_from_powerfactory.py” & ”compare_component_data_with_pscad.py”
+This consist of two Python scripts. One in PowerFactory to read all cable and two winding transformer data from the RMS model, calculates the equivalent parameters in PSCAD format, and write it to an Excel workbook. The other PSCAD script, reads in all the cable and two winding transformer data from the EMT model, writes it to the same Excel workbook, and then compare the PSCAD values with the equivalent values calculated from PowerFactory to see if they match.
 
 ## Get all the checksums for the DSL encrypted models
 * PowerFactory wrapper – ” Get DSL Checksums.pfd”
-* External Python script – ”get_dsl_checksums_from_powerfactory.py”
+* Python script – ”get_dsl_checksums_from_powerfactory.py”
+This Python script reads in all the encrypted DSL models from PowerFactory, and writes the model names and checksums to an Excel workbook.
 
 ## Get all relay data from PowerFactory
 * PowerFactory wrapper – ”Get Relay Data.pfd”
-* External Python script – ”get_relay_data_from_powerfactory.py”
+* Python script – ”get_relay_data_from_powerfactory.py”
+This Python script read all the protection data from PowerFactory, and writes their name and settings to an Excel workbook for easier comparison with the protection setting in PSCAD.
 
 ## Perform general checks on the PowerFactory model
 * PowerFactory wrapper – ”Check PowerFactory Model.pfd”
 * External Python script – ”check_powerfactory_model.py”
+The Python script performs various checks in PowerFactory, i.e.
+1. Compile automatically all relevant dynamic model types – _not yet an Energinet requirement_
+1. Check for state variable derivatives less than the tolerance for the initial conditions 
+1. Calculate a balanced loadflow, and flat run
+1. Calculate an unbalanced loadflow, and flat run
+1. Check for fixed timestep run
+1. Check for variable timestep run
+
