@@ -30,17 +30,22 @@ _**Note:** An example setup of the MTB for both PowerFactory and PSCAD can be fo
 
 > * [Quickstart Plotter](https://github.com/Energinet-AIG/MTB/wiki/4.-Quickstart-Guide-Plotter)
 
-# Utility script quide
+# Utility Scripts
+
+A number of utility scripts were added to the MTB to assist with model evaluation. They are:
 
 ## Get and compare cable and transformer data between PowerFactory and PSCAD
-PowerFactory wrapper – ”Get Component Data.pfd” 
-External Python scripts – ”get_component_data_from_powerfactory.py” & ”compare_component_data_with_pscad.py”
+* PowerFactory wrapper – ”Get Component Data.pfd” 
+* External Python scripts – ”get_component_data_from_powerfactory.py” & ”compare_component_data_with_pscad.py”
+
 ## Get all the checksums for the DSL encrypted models
-PowerFactory wrapper – ” Get DSL Checksums.pfd”
-External Python script – ”get_dsl_checksums_from_powerfactory.py”
+* PowerFactory wrapper – ” Get DSL Checksums.pfd”
+* External Python script – ”get_dsl_checksums_from_powerfactory.py”
+
 ## Get all relay data from PowerFactory
-PowerFactory wrapper – ”Get Relay Data.pfd”
-External Python script – ”get_relay_data_from_powerfactory.py”
+* PowerFactory wrapper – ”Get Relay Data.pfd”
+* External Python script – ”get_relay_data_from_powerfactory.py”
+
 ## Perform general checks on the PowerFactory model
-PowerFactory wrapper – ”Check PowerFactory Model.pfd”
-External Python script – ”check_powerfactory_model.py”
+* PowerFactory wrapper – ”Check PowerFactory Model.pfd”
+* External Python script – ”check_powerfactory_model.py”
