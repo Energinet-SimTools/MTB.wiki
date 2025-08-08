@@ -1,12 +1,10 @@
 From MTB 2.0, the [plotter.py](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/plotter.py) script automatically generates "ideal" signal overlays for selected test cases. Currently six ideal function are defined,
-  * [idealPramp](#idealPramp)
-  * [idealLFSM](#idealLFSM)
-  * [idealFSM](#idealFSM)
-  * [idealQU](#idealQU)
-  * [idealQpf](#idealQpf)
-  * [idealFFC](#idealFFC)
-
-
+  * [idealPramp](#idealPramp) - which is called when the _Case Name_ contains **P_step**
+  * [idealLFSM](#idealLFSM) - which is called when the _Case Name_ contains **FSM** or **RoCoF**
+  * [idealFSM](#idealFSM) - which is called by [idealLFSM](#idealLFSM) if **Pmode == FSM or LFSM+FSM**
+  * [idealQU](#idealQU) - which is called when the _Case Name_ contains **Ucontrol**
+  * [idealQpf](#idealQpf) - which is called when the _Case Name_ contains **Qpf**
+  * [idealFFC](#idealFFC) - which is called when the _Case Name_ contains **LVFRT** or **Fault** or **support**
 
 # Ideal Functions
 The function to calculate these "ideal" signal overlays are defined in the file, [ideal_functions.py](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/ideal_functions.py). They are:
