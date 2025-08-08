@@ -18,4 +18,6 @@ The **plotter.py** script uses [pandas.read_excel](https://pandas.pydata.org/doc
 
 For the **Settings** sheet, it uses the first row to determine the contents, and for the **xxx cases** sheet, it uses the first two rows.
 
-e.g. casesDf['Case']['Rank'] or casesDf['Initial Settings']['Pmode'}
+e.g.
+  * **casesDf['Case']['Name']** for all the descriptive name of each test case
+  * **casesDf['Initial Settings']['Pmode']** for the Pmode initial setting [LFSM | FSM | LFSM+FSM]
