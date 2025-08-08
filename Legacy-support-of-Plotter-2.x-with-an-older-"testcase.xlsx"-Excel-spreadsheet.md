@@ -1,4 +1,4 @@
-To use the new **plotter.py** script with a legacy [testcases.xlsx](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/testcases.xlsx) Excel spreadsheet the follow small changes have to be made to the spreadsheet to work.
+To use the new **plotter.py** script with a legacy [testcases.xlsx](https://github.com/Energinet-SimTools/MTB/blob/main/testcases.xlsx) Excel spreadsheet the follow small changes have to be made to the spreadsheet to work.
 
 # On the **Settings** sheet, 
 1. Check if column A has a title. It needs to be **Name**
