@@ -4,7 +4,7 @@ From MTB 2.0, the [plotter.py](https://github.com/Energinet-SimTools/MTB/blob/ma
 Calculates the "ideal" or rather the maximum rates of change of active power output (Pramp) in both an up and down direction of for a change in the active power reference for power-generating modules based on [RfG (EU) 2016/631](https://eur-lex.europa.eu/eli/reg/2016/631/oj/eng), 15.6 (e) [NC 2025 (Version 4)](https://energinet.dk/media/ffvp3uj2/16_05118-127-nc-rfg-nationale-krav-for-nettilslutning-af-produktionsanlaeg-version-4-2025.pdf)
 
 # idealLFSM
-Calculates the "ideal" value of the power delivered to the POC given the change in frequency f from 50 Hz, according to [RfG (EU) 2016/631](https://eur-lex.europa.eu/eli/reg/2016/631/oj/eng), 13.2 (a-d) and the LFSM-O and LFSM-U droop values specified in [NC 2025 (Version 4)]https://energinet.dk/media/ffvp3uj2/16_05118-127-nc-rfg-nationale-krav-for-nettilslutning-af-produktionsanlaeg-version-4-2025.pdf) for either DK1 or DK2
+Calculates the "ideal" value of the power delivered to the POC given the change in frequency f from 50 Hz, according to [RfG (EU) 2016/631](https://eur-lex.europa.eu/eli/reg/2016/631/oj/eng), 13.2 (a-d) and the LFSM-O and LFSM-U droop values specified in [NC 2025 (Version 4)](https://energinet.dk/media/ffvp3uj2/16_05118-127-nc-rfg-nationale-krav-for-nettilslutning-af-produktionsanlaeg-version-4-2025.pdf) for either DK1 or DK2
 
 # idealFSM
 If FSM is activated in **Pmode**, the idealLFSM function calls this function to implement the "ideal" FSM droop, s, according to [RfG (EU) 2016/631](https://eur-lex.europa.eu/eli/reg/2016/631/oj/eng), 15.2 (d) and [NC 2025 (Version 4)](https://energinet.dk/media/ffvp3uj2/16_05118-127-nc-rfg-nationale-krav-for-nettilslutning-af-produktionsanlaeg-version-4-2025.pdf)
