@@ -28,7 +28,8 @@ Two scripts are also provided,
 * [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py) to extract all the signals listed in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) from a .psout file, and convert it to human readable .csv format
 * [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py) to list all signal, and their relative signal path, in a .psout file
 
-e.g. 
+e.g. To list all the signals and their relative signal path in .psout file,
+
 ```
 E:\Users\PRW\SAAI\Solbakke_TSO\MTB\export\MTB_27042026160858>list_psout_signals.py Solbakke_88.psout
 
@@ -62,3 +63,25 @@ Signal Hierarchy for: Solbakke_88.psout
   MTB\meas_Vbc_pu
   ...
 ```
+
+Then to extract certain signals from the .psout file into a DataFrame,
+
+```
+In [1]: getPsoutSignals('..\\export\\MTB_27042026160858\\Solbakke_88.psout',['MTB\meas_Ia_pu', 'MTB\meas_Ib_pu', 'MTB\meas_Ic_pu'])
+Out[1]: 
+       time  MTB\meas_Ia_pu  MTB\meas_Ib_pu  MTB\meas_Ic_pu
+0     0.000        0.000000        0.000000        0.000000
+1     0.001        0.000267        0.000734        0.000512
+2     0.002        0.000632        0.000996        0.000524
+3     0.003        0.001027        0.001116        0.000651
+4     0.004        0.001383        0.001169        0.000919
+    ...             ...             ...             ...
+8496  8.496        1.000203        0.999704        0.999979
+8497  8.497        1.000204        0.999704        0.999979
+8498  8.498        1.000204        0.999704        0.999979
+8499  8.499        1.000204        0.999704        0.999978
+8500  8.500        1.000204        0.999704        0.999978
+
+[8501 rows x 4 columns]
+```
+
