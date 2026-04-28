@@ -28,7 +28,7 @@ Two scripts are also provided,
 * [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py) to extract all the signals listed in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) from a .psout file, and convert it to human readable .csv format
 * [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py) to list all signal, and their relative signal path, in a .psout file
 
-### A.3.1 Examples
+### A.3.1 Script xxamples
 
 * For more information on using [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py), call the script from the command line with -h or --help, e.g.
 ```
@@ -88,7 +88,8 @@ Signal Hierarchy for: Solbakke_88.psout
   ...
 ```
 
-* Then to extract certain signals from the .psout file into a DataFrame, using __getPsoutSignals__,
+### A.3.2 Function examples
+* If the relative signal path of the signals in a .psout file is known, the __getPsoutSignals__ function can be used to extract a list of signals from the .psout file into a [Pandas](https://pandas.pydata.org/) [DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html), e.g.
 
 ```
 In [1]: getPsoutSignals('..\\export\\MTB_27042026160858\\Solbakke_88.psout',['MTB\meas_Ia_pu', 'MTB\meas_Ib_pu', 'MTB\meas_Ic_pu'])
