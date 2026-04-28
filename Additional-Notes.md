@@ -6,6 +6,6 @@ The [.psout format](https://www.pscad.com/knowledge-base/article/733) is a moder
 
 <p>
 <img width="674" height="400" alt="image" src="https://github.com/user-attachments/assets/8e0c81b4-a9fa-4fc4-a998-75e0f10e76e3" />
-<\p>
+</p>
 
 MHI also has a separate tool, [Enerplot](https://www.mhi.ca/products/enerplot) that can be used for plotting .psout files
