@@ -27,3 +27,37 @@ These functions are
 Two scripts are also provided,
 * [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py) to extract all the signals listed in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) from a .psout file, and convert it to human readable .csv format
 * [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py) to list all signal, and their relative signal path, in a .psout file
+
+e.g. 
+`E:\Users\PRW\SAAI\Solbakke_TSO\MTB\export\MTB_27042026160858>list_psout_signals.py Solbakke_88.psout
+
+Signal Hierarchy for: Solbakke_88.psout
+======================================================================
+
+[ MAIN CANVAS SIGNALS ]
+  ...
+  mtb_GroundTRF1
+
+[ SUB-MODULE SIGNALS ]
+  ...
+  MTB\fft_neg_Id_pu
+  MTB\fft_neg_Imag_pu
+  MTB\fft_neg_Iq_pu
+  MTB\fft_neg_Vmag_pu
+  MTB\fft_pos_Id_pu
+  MTB\fft_pos_Imag_pu
+  MTB\fft_pos_Iq_pu
+  MTB\fft_pos_Vmag_pu
+  MTB\init_brk
+  MTB\meas_Ia_kA
+  MTB\meas_Ia_pu
+  MTB\meas_Ib_kA
+  MTB\meas_Ib_pu
+  MTB\meas_Ic_kA
+  MTB\meas_Ic_pu
+  MTB\meas_Vab_pu
+  MTB\meas_Vag_kV
+  MTB\meas_Vag_pu
+  MTB\meas_Vbc_pu
+  ...
+`
