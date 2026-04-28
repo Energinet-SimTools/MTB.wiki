@@ -5,7 +5,7 @@ The [.psout format](https://www.pscad.com/knowledge-base/article/733) is a moder
 .psout files can be viewed from within PSCAD using the [PSOUT Reader](https://www.pscad.com/knowledge-base/article/734)
 
 <p align="left">
-<img width="400" height="400" alt="image" src="https://github.com/user-attachments/assets/8e0c81b4-a9fa-4fc4-a998-75e0f10e76e3" />
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/8e0c81b4-a9fa-4fc4-a998-75e0f10e76e3" />
 </p>
 
 MHI also has a separate tool, [Enerplot](https://www.mhi.ca/products/enerplot) that can be used not only for plotting .psout files, but also to perform post processing of data using e.g. Python mhi.enerplot library
