@@ -29,7 +29,8 @@ Two scripts are also provided,
 * [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py) to list all signal, and their relative signal path, in a .psout file
 
 e.g. 
-`E:\Users\PRW\SAAI\Solbakke_TSO\MTB\export\MTB_27042026160858>list_psout_signals.py Solbakke_88.psout
+```
+E:\Users\PRW\SAAI\Solbakke_TSO\MTB\export\MTB_27042026160858>list_psout_signals.py Solbakke_88.psout
 
 Signal Hierarchy for: Solbakke_88.psout
 ======================================================================
@@ -60,4 +61,4 @@ Signal Hierarchy for: Solbakke_88.psout
   MTB\meas_Vag_pu
   MTB\meas_Vbc_pu
   ...
-`
+```
