@@ -112,7 +112,7 @@ Out[1]:
 * The [plotter.py](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/plotter.py) script uses the __findPsoutSignalPath__ function to check the location of the MTB instance in case it is not placed on the 'Main' canvas, e.g.
 ```
 In [2]: findPsoutSignalPath('..\\export\\MTB_27042026160858\\HVK_Agg_1.psout','mtb_s_pavail_pu')
-Out[2]: ['External_Grid\\MTB'
+Out[2]: ['External_Grid\\MTB']
 ```
 
   As there can only be one MTB per project, MTB signals in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) need only be specified as e.g. __MTB\mtb_s_pavail_pu__ If the MTB is not located on the 'Main' canvas, all MTB signals will automatically be renamed to __External_Grid\MTB\mtb_s_pavail_pu__ as per the above example.
