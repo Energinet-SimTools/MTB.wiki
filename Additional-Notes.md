@@ -17,5 +17,13 @@ MHI also has a separate tool, [Enerplot](https://www.mhi.ca/products/enerplot) t
 </p>
 
 ## A.3 MTB and mhi-psout libraries
-The MTB Plotter makes use of the [mhi-psout](https://pypi.org/project/mhi-psout/) Python library to plot .psout results.
+The MTB Plotter makes use of the "low level" [mhi-psout](https://pypi.org/project/mhi-psout/) Python library provides "high level" library or function, [process_psout.py](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/process_psout.py) to process and plot .psout files a little bit easier. 
 
+These functions are
+* __getPsoutSignal__ use by __getPsoutSignals__ below
+* __getPsoutSignals__ to extract a list of signals as a [Pandas](https://pandas.pydata.org/) [DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html)
+* __findPsoutSignalPath__ find the signal path name or names of a specified signal name
+
+Two scripts are also provided,
+* [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py) to extract all the signals listed in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) from a .psout file, and convert it to human readable .csv format
+* [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py) to list all signal, and their relative signal path, in a .psout file
