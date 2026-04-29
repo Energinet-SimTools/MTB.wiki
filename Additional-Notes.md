@@ -43,9 +43,10 @@ options:
   -p, --psoutFolder [PSOUTFOLDER]
                         the folder where the .psout files are located
   -o, --outputRootFolder [OUTPUTROOTFOLDER]
-                        the folder where the .psout files are located
+                        the output root folder where the date-time stamped folder will be created and the [compressed]
+                        .csv files will be saved
   -f, --figureSetupPath [FIGURESETUPPATH]
-                        the folder where the .psout files are located
+                        the path to the figureSetup.csv file
   -c, --compressionType [COMPRESSIONTYPE]
                         the output compression type e.g. .zip, .bx2, .gz or .xz
   -q, --quiet           run quietly
