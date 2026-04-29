@@ -17,7 +17,7 @@ MHI also has a separate tool, [Enerplot](https://www.mhi.ca/products/enerplot) t
 </p>
 
 ## A.3 MTB library functions and scripts
-The MTB Plotter makes use of the "low level" [mhi-psout](https://pypi.org/project/mhi-psout/) Python library provides "high level" library or function, [process_psout.py](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/process_psout.py) to process and plot .psout files a little bit easier. 
+The MTB Plotter makes use of the "low level" [mhi-psout](https://pypi.org/project/mhi-psout/) Python library to provide as set of "high level" library or function, [process_psout.py](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/process_psout.py) to process and plot .psout files a little bit easier. 
 
 These library functions are
 * __getPsoutSignal__ use by __getPsoutSignals__ below
