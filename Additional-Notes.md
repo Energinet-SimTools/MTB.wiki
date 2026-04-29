@@ -11,7 +11,7 @@ The [.psout format](https://www.pscad.com/knowledge-base/article/733) is a moder
 </p>
 
 ## A.2 Enerplot
-MHI also has a separate tool, [Enerplot](https://www.mhi.ca/products/enerplot) that can be used not only for plotting .psout files, but also to perform post processing of data using e.g. Python mhi.enerplot library
+MHI also has a separate tool, [Enerplot](https://www.mhi.ca/products/enerplot) that can be used not only for plotting .psout files, but also to perform post processing of data using e.g. Python [mhi.enerplot](https://pypi.org/project/mhi-enerplot/) library
 <p align="left">
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/b558316b-fc3c-498d-9fa5-d40a9a8cc32d" />
 </p>
