@@ -25,7 +25,7 @@ MTB includes predefined case sets for:
 4. Plot and compare RMS and EMT results.
 5. Use guide curves, cursor metrics, and utility scripts where relevant.
 
-## Wiki Sections
+## Quickstart Sections
 
 | Section | Page | Purpose |
 |---|---|---|
