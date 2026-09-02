@@ -1,4 +1,4 @@
-# Welcome to the MTB Wiki
+# Welcome to the MTB
 
 **MTB** (**M**odel **T**est **B**ench) is a test bench for automating grid compliance simulation studies in both PowerFactory and PSCAD, with external plotting and comparison of RMS and EMT results. MTB is intended to help facility owners and model providers evaluate simulation model behaviour in the context of Danish grid-code requirements and Energinet simulation model requirements.
 
