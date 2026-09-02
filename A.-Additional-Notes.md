@@ -1,36 +1,38 @@
 # A. Working with .psout files
 
-## A.0 Introduction
-The [.psout format](https://www.pscad.com/knowledge-base/article/733) is a modern, proprietary binary format introduced in PSCAD V5 for storing EMTDC simulation data. It replaces legacy text-based .out files, offering significantly smaller file sizes, faster read/write speeds, and the ability to store multiple, hierarchical simulation runs (including sequential and parallel results) in a single file
+## A.1 Introduction
+The [.psout format](https://www.pscad.com/knowledge-base/article/733) is a modern, proprietary binary format introduced in PSCAD V5 for storing EMTDC simulation data. It replaces legacy text-based `.out` files, offering significantly smaller file sizes, faster read/write speeds, and the ability to store multiple hierarchical simulation runs, including sequential and parallel results, in a single file.
 
-## A.1 PSOUT Reader
-.psout files can be viewed from within PSCAD using the [PSOUT Reader](https://www.pscad.com/knowledge-base/article/734)
+## A.2 PSOUT Reader
+`.psout` files can be viewed from within PSCAD using the [PSOUT Reader](https://www.pscad.com/knowledge-base/article/734).
 
 <p align="left">
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/64f6ce92-57d5-4444-be9c-8ee067c47350" />
 </p>
 
-## A.2 Enerplot
-MHI also has a separate tool, [Enerplot](https://www.mhi.ca/products/enerplot) that can be used not only for plotting .psout files, but also to perform post processing of data using e.g. Python [mhi.enerplot](https://pypi.org/project/mhi-enerplot/) library
+## A.3 Enerplot
+MHI also provides [Enerplot](https://www.mhi.ca/products/enerplot), which can be used for plotting `.psout` files and for post-processing data using the Python [mhi.enerplot](https://pypi.org/project/mhi-enerplot/) library.
 <p align="left">
 <img width="1000" alt="image" src="https://github.com/user-attachments/assets/b558316b-fc3c-498d-9fa5-d40a9a8cc32d" />
 </p>
 
-## A.3 MTB library functions and scripts
-The MTB Plotter makes use of the "low level" [mhi-psout](https://pypi.org/project/mhi-psout/) Python library to provide as set of "high level" library or function, [process_psout.py](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/process_psout.py) to process and plot .psout files a little bit easier. 
+## A.4 MTB library functions and scripts
+The MTB plotter uses the lower-level [mhi-psout](https://pypi.org/project/mhi-psout/) Python library through a small set of higher-level helper functions in [process_psout.py](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/process_psout.py). These helpers make it easier to extract and plot `.psout` signals.
 
-These library functions are
-* __getPsoutSignal__ used by __getPsoutSignals__ below to obtain the time domain values and the values of a signal or a signal array
-* __getPsoutSignals__ to extract a list of signals as a [Pandas](https://pandas.pydata.org/) [DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html)
-* __findPsoutSignalPath__ find the signal path name or names for a specified signal name
+These library functions are:
 
-Two scripts are also provided,
-* [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py) to extract all the signals listed in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) from a .psout file, and convert it to human readable .csv format
-* [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py) to list all signal, and their relative signal path, in a .psout file
+* __getPsoutSignal__: used by __getPsoutSignals__ to obtain the time-domain values and the values of a signal or signal array.
+* __getPsoutSignals__: extracts a list of signals as a [Pandas](https://pandas.pydata.org/) [DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html).
+* __findPsoutSignalPath__: finds the relative signal path name or names for a specified signal name.
 
-### A.3.1 Script examples
+Two scripts are also provided:
 
-* For more information on using [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py), call the script from the command line with -h or --help, e.g.
+* [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py): extracts all signals listed in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) from `.psout` files and converts them to human-readable `.csv` format.
+* [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py): lists all signals and their relative signal paths in a `.psout` file.
+
+### A.4.1 Script examples
+
+* For more information on using [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py), call the script from the command line with `-h` or `--help`, e.g.
 ```
 E:\Users\PRW\SAAI\Solbakke_TSO\MTB\plotter>py psout_to_csv.py -h
 usage: psout_to_csv [-h] [-p [PSOUTFOLDER]] [-o [OUTPUTROOTFOLDER]] [-f [FIGURESETUPPATH]] [-c [COMPRESSIONTYPE]] [-q]
@@ -48,15 +50,15 @@ options:
   -f, --figureSetupPath [FIGURESETUPPATH]
                         the path to the figureSetup.csv file
   -c, --compressionType [COMPRESSIONTYPE]
-                        the output compression type e.g. .zip, .bx2, .gz or .xz
+                        the output compression type e.g. .zip, .bz2, .gz or .xz
   -q, --quiet           run quietly
   -v, --version         show program's version number and exit
 ```
 
-* To list all the signals and their relative signal path in a .psout file using [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py),
+* To list all signals and their relative signal paths in a `.psout` file using [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py),
 
 ```
-E:\Users\PRW\SAAI\Solbakke_TSO\MTB\export\MTB_27042026160858>py pylist_psout_signals.py Solbakke_88.psout
+E:\Users\PRW\SAAI\Solbakke_TSO\MTB>py utility_scripts\list_psout_signals.py export\MTB_27042026160858\Solbakke_88.psout
 
 Signal Hierarchy for: Solbakke_88.psout
 ======================================================================
@@ -89,8 +91,8 @@ Signal Hierarchy for: Solbakke_88.psout
   ...
 ```
 
-### A.3.2 Function examples
-* If the relative signal path of the signals in a .psout file is known, the __getPsoutSignals__ function can be used to extract a list of signals from the .psout file into a [Pandas](https://pandas.pydata.org/) [DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html), e.g.
+### A.4.2 Function examples
+* If the relative signal path of the signals in a `.psout` file is known, the __getPsoutSignals__ function can be used to extract a list of signals from the `.psout` file into a [Pandas](https://pandas.pydata.org/) [DataFrame](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.html), e.g.
 
 ```
 In [1]: getPsoutSignals('..\\export\\MTB_27042026160858\\Solbakke_88.psout',['MTB\meas_Ia_pu', 'MTB\meas_Ib_pu', 'MTB\meas_Ic_pu'])
@@ -111,12 +113,12 @@ Out[1]:
 [8501 rows x 4 columns]
 ```
 
-* The [plotter.py](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/plotter.py) script uses the __findPsoutSignalPath__ function to check the location of the MTB instance in case it is not placed on the 'Main' canvas, e.g.
+* The [plotter.py](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/plotter.py) script uses the __findPsoutSignalPath__ function to check the location of the MTB instance in case it is not placed directly on the `Main` canvas, e.g.
 ```
 In [2]: findPsoutSignalPath('..\\export\\MTB_27042026160858\\HVK_Agg_1.psout','mtb_s_pavail_pu')
 Out[2]: ['External_Grid\\MTB']
 ```
-  As there can only be one MTB per project, MTB signals in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) need only be specified as __MTB\mtb_s_pavail_pu__ If the MTB is not located on the 'Main' canvas, all MTB signals will automatically be renamed to the correct relative path, e.g. __External_Grid\MTB\mtb_s_pavail_pu__ as per the above example.
+  As there can only be one MTB per project, MTB signals in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) need only be specified as __MTB\mtb_s_pavail_pu__. If the MTB is not located directly on the `Main` canvas, all MTB signals are automatically mapped to the correct relative path, e.g. __External_Grid\MTB\mtb_s_pavail_pu__ as per the above example.
 
 * All signal names are not necessarily unique, i.e. for Unit measurement blocks with __Use legacy Unit measurement signal naming = False__ in [config.ini](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/config.ini), these signals have to be specified with their correct relative path signal names in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) in order to correctly specify which signal is meant to be plotted, e.g.
 ```
