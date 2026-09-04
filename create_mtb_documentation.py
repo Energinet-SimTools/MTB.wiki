@@ -37,8 +37,8 @@ BROWSER_CANDIDATES = [
 
 # Pages stitched in this order; _Footer.md is excluded (appended once at end)
 PAGE_ORDER = [
-    "../CHANGELOG.md",
-    "0.-Welcome-to-the-MTB.md",
+    "../MTB/CHANGELOG.md",
+    "Home.md",
     "1.-Quickstart-Testcases-Workbook-Guide.md",
     "2.-Quickstart-PowerFactory-Guide.md",
     "3.-Quickstart-PSCAD-Guide.md",
