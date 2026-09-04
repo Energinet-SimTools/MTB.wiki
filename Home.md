@@ -26,8 +26,6 @@ MTB includes predefined case sets for:
 > [!IMPORTANT]
 > Using MTB is not a guarantee of model compliance. The plant owner remains responsible for ensuring that models comply with the requirements applicable at any time.
 
-
-
 ## MTB Quickstart [Wiki ](https://github.com/Energinet-SimTools/MTB/wiki)Guides
 
 | Section | Page                                                                                                                        | Purpose                                                                                   |
@@ -53,8 +51,10 @@ Example PowerFactory and PSCAD setups are available in [setup_examples](https://
 ## Related Links
 
 - [MTB README](https://github.com/Energinet-SimTools/MTB/blob/main/README.md)
-- [MTB releases](https://github.com/Energinet-SimTools/MTB/releases)
-- [Issues](https://github.com/Energinet-SimTools/MTB/issues)
+- [MTB CHANGELOG](https://github.com/Energinet-SimTools/MTB/blob/main/CHANGELOG.md)
+- [MTB Wiki](https://github.com/Energinet-SimTools/MTB/wiki)
+- [MTB Releases](https://github.com/Energinet-SimTools/MTB/releases)
+- [MTB Issues](https://github.com/Energinet-SimTools/MTB/issues)
 - [Energinet electricity rules and regulations](https://en.energinet.dk/rules-regulations-conditions-and-methods/electricity-rules-conditions-and-methods/)
 
 ## Contact
