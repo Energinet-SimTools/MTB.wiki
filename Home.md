@@ -20,7 +20,7 @@ MTB includes predefined case sets for:
 
 <p align="center">
 	<!-- <img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="800" height="210" alt="MTB workflow from testcase workbook to simulation and plotting"> -->
-	<img width="1324" height="1188" alt="image" src="https://github.com/user-attachments/assets/3c3156c3-f606-440a-aff6-ad152179422a" />
+	<img width="1324" alt="image" src="https://github.com/user-attachments/assets/3c3156c3-f606-440a-aff6-ad152179422a" />
 </p>
 
 > [!IMPORTANT]
