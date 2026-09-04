@@ -38,7 +38,7 @@ MTB includes predefined case sets for:
 | 6       | [Quickstart Cursor Metrics](https://github.com/Energinet-SimTools/MTB/wiki/6.-Quickstart-Cursor-Metrics)                     | Configure and interpret cursor metric tables.                                             |
 | 7       | [Quickstart Python Utility Scripts](https://github.com/Energinet-SimTools/MTB/wiki/7.-Quickstart-Python-Utility-Scripts)     | Use helper scripts for model checks, data extraction,`.psout` inspection, and recovery. |
 
-## Appendices
+## MTB Appendices [Wiki ](https://github.com/Energinet-SimTools/MTB/wiki)Guides
 
 | Appendix | Page                                                                                                    | Purpose                                                                                         |
 | -------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
