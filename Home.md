@@ -18,13 +18,14 @@ MTB includes predefined case sets for:
 4. Plot and compare RMS and EMT results making use of among other things, analytically calculated guide curves, cursor metrics, and visual inspection
 5. Determine if the plant models adheres to the applicable grid code
 
-<p align="center">
-	<!-- <img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="800" height="210" alt="MTB workflow from testcase workbook to simulation and plotting"> -->
-	<img width="1027" alt="image" src="https://github.com/user-attachments/assets/44053f91-117f-48ea-a00d-b809bd5db55a" />
-</p>
 
 > [!IMPORTANT]
 > Using MTB is not a guarantee of model compliance. The plant owner remains responsible for ensuring that models comply with the requirements applicable at any time.
+
+<p align="center">
+	<!-- <img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="800" height="210" alt="MTB workflow from testcase workbook to simulation and plotting"> -->
+	<img width="800" alt="image" src="https://github.com/user-attachments/assets/44053f91-117f-48ea-a00d-b809bd5db55a" />
+</p>
 
 ## MTB Quickstart [Wiki ](https://github.com/Energinet-SimTools/MTB/wiki)Guides
 
