@@ -23,7 +23,7 @@ from pathlib import Path
 DOCUMENT_TITLE = "MTB 2.0 Quickstart Guide"
 DEFAULT_OUTPUT_FILE = Path(f"{DOCUMENT_TITLE}.pdf")
 SCRIPT_DIR = Path(__file__).resolve().parent
-COVER_GRAPHIC_URL = "https://github.com/user-attachments/assets/3c3156c3-f606-440a-aff6-ad152179422a"
+COVER_GRAPHIC_FILE = SCRIPT_DIR / "Front_page_image.png"
 ENERGINET_LOGO_FILE = SCRIPT_DIR / "Energinet_28203.png"
 BROWSER_CANDIDATES = [
     "msedge",
@@ -405,10 +405,11 @@ def build_html_document(markdown: str, include_cover: bool = False) -> str:
 def build_cover_page() -> str:
         """Build the PDF/HTML cover page."""
         logo_html = build_logo_html()
+        cover_graphic_src = COVER_GRAPHIC_FILE.resolve().as_uri() if COVER_GRAPHIC_FILE.exists() else ""
         return f"""
 <section class="cover-page">
     <h1 class="cover-title">{html.escape(DOCUMENT_TITLE)}</h1>
-    <img class="cover-graphic" src="{COVER_GRAPHIC_URL}" alt="MTB workflow from testcase workbook to simulation and plotting">
+    <img class="cover-graphic" src="{cover_graphic_src}" alt="MTB workflow from testcase workbook to simulation and plotting">
   {logo_html}
 </section>
 """

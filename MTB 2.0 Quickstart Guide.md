@@ -157,13 +157,11 @@ MTB includes predefined case sets for:
 
 <p align="center">
 	<!-- <img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="800" height="210" alt="MTB workflow from testcase workbook to simulation and plotting"> -->
-	<img width="1324" height="1188" alt="image" src="https://github.com/user-attachments/assets/3c3156c3-f606-440a-aff6-ad152179422a" />
+	<img width="1324" alt="image" src="https://github.com/user-attachments/assets/3c3156c3-f606-440a-aff6-ad152179422a" />
 </p>
 
 > [!IMPORTANT]
 > Using MTB is not a guarantee of model compliance. The plant owner remains responsible for ensuring that models comply with the requirements applicable at any time.
-
-
 
 ### MTB Quickstart [Wiki ](https://github.com/Energinet-SimTools/MTB/wiki)Guides
 
@@ -177,7 +175,7 @@ MTB includes predefined case sets for:
 | 6       | [Quickstart Cursor Metrics](https://github.com/Energinet-SimTools/MTB/wiki/6.-Quickstart-Cursor-Metrics)                     | Configure and interpret cursor metric tables.                                             |
 | 7       | [Quickstart Python Utility Scripts](https://github.com/Energinet-SimTools/MTB/wiki/7.-Quickstart-Python-Utility-Scripts)     | Use helper scripts for model checks, data extraction,`.psout` inspection, and recovery. |
 
-### Appendices
+### MTB Appendices [Wiki ](https://github.com/Energinet-SimTools/MTB/wiki)Guides
 
 | Appendix | Page                                                                                                    | Purpose                                                                                         |
 | -------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -190,8 +188,10 @@ Example PowerFactory and PSCAD setups are available in [setup_examples](https://
 ### Related Links
 
 - [MTB README](https://github.com/Energinet-SimTools/MTB/blob/main/README.md)
-- [MTB releases](https://github.com/Energinet-SimTools/MTB/releases)
-- [Issues](https://github.com/Energinet-SimTools/MTB/issues)
+- [MTB CHANGELOG](https://github.com/Energinet-SimTools/MTB/blob/main/CHANGELOG.md)
+- [MTB Wiki](https://github.com/Energinet-SimTools/MTB/wiki)
+- [MTB Releases](https://github.com/Energinet-SimTools/MTB/releases)
+- [MTB Issues](https://github.com/Energinet-SimTools/MTB/issues)
 - [Energinet electricity rules and regulations](https://en.energinet.dk/rules-regulations-conditions-and-methods/electricity-rules-conditions-and-methods/)
 
 ### Contact
