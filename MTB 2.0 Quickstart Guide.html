@@ -8,9 +8,9 @@
     body { color: #1f2933; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; }
         .cover-page { align-items: center; background: white; display: flex; flex-direction: column; justify-content: center; min-height: 252mm; text-align: center; }
         .cover-title { color: #02525e; font-size: 34pt; font-weight: 700; margin: 0 0 18mm 0; }
-        .cover-graphic { margin: 5mm 0 24mm 0; max-width: 92%; }
+        .cover-graphic { margin: 5mm 0 18mm 0; max-width: 100%; max-height: 165mm; object-fit: contain; }
         .cover-logo { border-top: 2px solid #00847c; color: #02525e; font-size: 24pt; font-weight: 700; letter-spacing: 0.02em; margin-top: auto; padding-top: 8mm; width: 70%; }
-        .cover-logo-image { margin-top: auto; max-width: 62mm; }
+        .cover-logo-image { margin-top: auto; max-width: 90mm; }
         .document-content { position: relative; }
     h1, h2, h3, h4, h5, h6 { color: #02525e; page-break-after: avoid; }
     h1 { font-size: 24pt; border-bottom: 2px solid #00847c; padding-bottom: 0.2em; }
@@ -38,149 +38,6 @@
 </head>
 <body>
 <main class="document-content">
-<h2 id="changelog">Changelog</h2>
-<p>All notable changes to this project will be documented in this file.</p>
-<p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
-<h3 id="200-2026-09-01">[2.0.0] - 2026-09-01</h3>
-<h4 id="added">Added</h4>
-<h5 id="sips-system-protection-scheme">SIPS (System Protection Scheme)</h5>
-<ul>
-<li>Dedicated MTB SIPS signal (<code>mtb_s_sips</code>) and Integer-to-Binary decoder block in PowerFactory and PSCAD (#302)</li>
-<li>Separate generation and demand SIPS signals: <code>mtb_SIPS_g</code> (<code>out_sips_g</code>) and <code>mtb_SIPS_d</code> (<code>out_sips_d</code>), replacing the single <code>mtb_SIPS</code> signal (#310)</li>
-<li><code>SIPS_future_use</code> bit for future arming/enable logic, replacing <code>SIPS_notused</code> (#311)</li>
-<li><code>guideSIPS</code> function in the plotter for active power ceiling decoding from SIPS binary output (#300, #317)</li>
-<li>Ramping logic for SIPS release and reduction in <code>guideSIPS</code> (#325)</li>
-<li>Delayed SIPS ramp-down logic via <code>guideSIPS2</code> with configurable delay and linear down-ramp (#328, #329)</li>
-<li>SIPS demand test cases (1043, 1044, 1087, 1088) added to <code>figureSetup.csv</code> and <code>testcases.xlsx</code> (#317)</li>
-<li>SIPS figures with y-labels and PGB templates for generation and demand in <code>figureSetup.csv</code> (#302, #317)</li>
-</ul>
-<h5 id="new-signals-and-parameters">New Signals and Parameters</h5>
-<ul>
-<li>Q(U) droop signal (<code>QuDroop</code>) and <code>Qudroop0</code> initial setting for reactive power control (#202)</li>
-<li>Available power signal (<code>Pavail</code>) and <code>Pavail0</code> initial setting (#202)</li>
-<li>Main Transformer Grounding parameter (<code>MtrfrGnd</code>) with <code>MtrfrGnd0</code> initialization and output signal (#202)</li>
-</ul>
-<h5 id="plotter">Plotter</h5>
-<ul>
-<li>Multiprocessing support in the plotter for significantly faster report generation (#229, #230, #231, #232, #233, #234, #235, #238)</li>
-<li>New cursor metrics for evaluating simulation results (#188, #190, #191, #192, #194, #195, #197, #200)</li>
-<li>Ideal reference waveforms overlaid on figures (#188–#200)</li>
-<li>Multiple columns with legends in HTML reports (#179)</li>
-<li><code>psoutPathMTB</code> configuration option for when the MTB block is not on the PSCAD main canvas (#264)</li>
-<li>Automatic determination of the MTB location in <code>.psout</code> files (#270)</li>
-<li><code>findPsoutSignalPath</code> now returns all matching signal paths instead of only the first (#293)</li>
-<li>FRT state handling with voltage hysteresis and updated Iq0 calculation in <code>genGuideResults</code></li>
-</ul>
-<h5 id="pscad">PSCAD</h5>
-<ul>
-<li>Support for running PSCAD as an external client with configurable Fortran compiler and workspace settings via <code>config.ini</code> (#239)</li>
-<li><code>batch_execute_pscad.py</code> script for batch execution of PSCAD simulations to work around out-of-memory (OOM) issues (#243)</li>
-<li>PSCAD OOM recovery: <code>recover_psout_files.py</code> script to rename and recover <code>.psout</code> files after a PSCAD crash (#211, #213)</li>
-<li>CSV export of case rank and task ID for OOM recovery tracking (#211, #213)</li>
-<li>MTB can now be placed in a PSCAD subfolder rather than on the main canvas (#203)</li>
-<li>PGB (Plotter Group Block) synchronization with <code>figureSetup.csv</code> via <code>pscad_synchronize_pgbs.py</code>, including automatic disabling of unused signals (#273, #274)</li>
-<li>PSCAD tracing and state animation disabled by default; only in-use channels enabled (#263)</li>
-</ul>
-<h5 id="powerfactory">PowerFactory</h5>
-<ul>
-<li>Option to organise study cases and variations into a dedicated subfolder in PowerFactory (#319)</li>
-</ul>
-<h5 id="utility-scripts">Utility Scripts</h5>
-<ul>
-<li><code>list_psout_signals.py</code>: list all signals contained in a <code>.psout</code> file (#279)</li>
-<li><code>clean_project_definitions.py</code>: clean up project definitions in a PowerFactory project (#297)</li>
-<li><code>convert_psout_to_csv.py</code> (moved from root and renamed from <code>psout_to_csv.py</code>) (#283, #284)</li>
-</ul>
-<h5 id="co-location">Co-location</h5>
-<ul>
-<li>Initial framework for co-location case handling in <code>Case</code> and <code>PlantSettings</code> classes and <code>testcases.xlsx</code> (#300)</li>
-</ul>
-<h4 id="changed">Changed</h4>
-<h5 id="naming-and-terminology">Naming and Terminology</h5>
-<ul>
-<li>SIPS event types renamed for clarity: <code>SIPS</code> → <code>SIPS Generation</code> (RfG cases) and <code>SIPS Demand</code> (DCC cases) (#310, #317)</li>
-<li>Case names updated from <code>SystemGuard</code>/<code>SystemProtect</code> to <code>SIPS</code> for consistency (#202)</li>
-<li>Q(U) rise/fall time parameter renamed to <strong>Q(U) response time</strong> (#253)</li>
-<li>Unit measurement signal naming simplified: <code>$Unit$</code> replaced with <code>Unit</code> in PSCAD (#287)</li>
-<li><code>psout_to_csv.py</code> moved to <code>utility_scripts/</code> and renamed to <code>convert_psout_to_csv.py</code> (#283, #284)</li>
-<li><code>psoutRecovery</code> script renamed to <code>recover_psout_files.py</code> for consistency with naming conventions (#272)</li>
-</ul>
-<h5 id="powerfactory">PowerFactory</h5>
-<ul>
-<li>Updated to <strong>PowerFactory 2025 SP4</strong> (<code>execute_pf.py</code>) (#244)</li>
-<li>PowerFactory <code>.pfd</code> file exported in <strong>2025 format</strong> (#303)</li>
-</ul>
-<h5 id="pscad">PSCAD</h5>
-<ul>
-<li>Improved port handling to filter PSCAD connections based on the current user, preventing port conflicts in multi-user environments (#330)</li>
-<li>Optimized XML parsing in <code>_parseProjectXML</code> for improved performance and reduced latency when resolving PGB signal paths (#334)</li>
-<li>Enhanced <code>updateUMs</code> function for improved performance and flexibility; verbose output disabled by default (#334)</li>
-<li>Updated Fortran compiler version list in <code>config.ini</code> for clarity and accuracy (#335)</li>
-<li>Updated PSCAD setup example to reflect recent MTB changes (#337)</li>
-</ul>
-<h5 id="requirements">Requirements</h5>
-<ul>
-<li><code>requirements.txt</code> split into separate files for MTB and the plotter (#305, #306)</li>
-<li>Added <code>mhi.pscad</code> to requirements (#241)</li>
-<li>Relaxed version constraints for <code>plotly</code>, <code>kaleido</code>, and <code>tsdownsample</code> to allow newer releases</li>
-</ul>
-<h5 id="plotter">Plotter</h5>
-<ul>
-<li>Kaleido compatibility updated to support both the older fast version and the newer, slower version (#266, #323, #324)</li>
-<li>Removed deprecated <code>engine</code> parameter from <code>write_image</code> calls (#331)</li>
-<li><code>psoutPathMTB</code> configuration removed from <code>read_configs</code> (now determined automatically) (#270, #271)</li>
-</ul>
-<h5 id="configuration">Configuration</h5>
-<ul>
-<li><code>config.ini</code> documentation updated for clarity and accuracy (#336)</li>
-<li><code>config.ini</code> updated with examples for running PSCAD as an external client, configuring Fortran, and default GitHub project settings (#239, #246)</li>
-</ul>
-<h4 id="fixed">Fixed</h4>
-<h5 id="pscad-psout-processing">PSCAD / psout Processing</h5>
-<ul>
-<li><code>process_psout.py</code> fixed to correctly handle multi-dimensional PSCAD signal arrays (#214, #215)</li>
-<li>Fixed crash when <code>psoutPathMTB</code> is empty; missing signals in <code>.psout</code> are now ignored without exiting (#265)</li>
-<li>Fixed automatic PSCAD certificate acquisition to ensure the volley requirement is met (#240)</li>
-<li>Fixed <code>execute_pscad.py</code> to not crash when no Fortran version is specified (#258)</li>
-<li>Fixed <code>pscad_synchronize_pgbs.py</code> to execute correctly from the MTB folder (#281)</li>
-<li>Fixed <code>pscad_synchronize_pgbs.py</code> failure when the project was not saved before script execution (#288)</li>
-<li>Fixed PGB <code>mtb_s_pref_pu</code> that was accidentally disabled (#289)</li>
-</ul>
-<h5 id="powerfactory">PowerFactory</h5>
-<ul>
-<li>Fixed garbage output in MTB <code>execute.ComPython</code> (line 218) (#207)</li>
-<li>Fixed Check PowerFactory Model script for state variable derivatives (#208)</li>
-<li>Fixed Main Transformer Grounding (<code>MtrfrGnd</code>) condition check in setup function (#262)</li>
-<li>Fixed logic for DCC cases where <code>Pavail0</code> and <code>MtrfrGnd0</code> are not used in the test case sheet (#236)</li>
-</ul>
-<h5 id="plotter-html-reports">Plotter / HTML Reports</h5>
-<ul>
-<li>Fixed first HTML plot cell being too wide before the browser window is resized (#186)</li>
-<li>Fixed image plots broken by the introduction of multiple-column HTML layout (#185)</li>
-<li>Fixed duplicate signal names in <code>process_psout.py</code> (#183)</li>
-<li>Fixed default Unit Measurement EMT signal name (#182)</li>
-<li>Fixed bug with non-legacy naming in <code>guide_functions</code> library (#299)</li>
-<li>Fixed <code>psout_to_csv.py</code> that was broken after <code>process_psout.py</code> was updated (#290)</li>
-<li>Fixed HTML syntax error: missing closing tag on the <code>mtb.css</code> stylesheet link (#327)</li>
-<li>Fixed array conversion to use <code>np.array</code> for compatibility with pandas 2.0+ (#332)</li>
-<li>Suppressed spurious warnings from <code>choreographer.utils._tmpfile</code> logger (#333)</li>
-</ul>
-<h5 id="utility-scripts">Utility Scripts</h5>
-<ul>
-<li>Fixed <code>compare_component_data_with_pscad.py</code> to ignore geometric models (#189)</li>
-<li>Fixed <code>get_dsl_checksums.py</code> minor bug (#180)</li>
-<li>Fixed <code>sys.exit(1)</code> call that incorrectly used <code>os.exit(1)</code> (#296)</li>
-</ul>
-<h5 id="general">General</h5>
-<ul>
-<li>Fixed Python 3.7.x compatibility issue caused by <code>pypdf</code> (#267)</li>
-<li>Fixed <code>Pavail0</code> assignment logic in the setup function (#202)</li>
-<li>Fixed bug in the test case sheet for custom cases (#242)</li>
-</ul>
-<hr>
-<h3 id="112-2025-06-18">[1.1.2] - 2025-06-18</h3>
-<p><em>See repository history for earlier release notes.</em></p>
-<hr>
 <h2 id="welcome-to-the-mtb">Welcome to the MTB</h2>
 <p><strong>MTB</strong> (<strong>M</strong>odel <strong>T</strong>est <strong>B</strong>ench) is a test bench for automating grid compliance simulation studies in both PowerFactory and PSCAD, with external plotting and comparison of RMS and EMT results. MTB is intended to help facility owners and model providers evaluate simulation model behaviour in the context of Danish grid-code requirements and Energinet simulation model requirements.</p>
 <p>MTB includes predefined case sets for:</p>
@@ -5491,6 +5348,149 @@ Out[2]: [&#x27;External_Grid\\MTB&#x27;]</code></pre>
 </ul>
 <pre><code>In [3]: findPsoutSignalPath(&#x27;..\\export\\MTB_27042026160858\\Solbakke_88.psout&#x27;,&#x27;fft_pos_Id_pu&#x27;)
 Out[3]: [&#x27;Unit&#x27;, &#x27;MTB&#x27;, &#x27;Unit_2&#x27;, &#x27;Unit_1&#x27;]</code></pre>
+<hr>
+<h2 id="changelog">Changelog</h2>
+<p>All notable changes to this project will be documented in this file.</p>
+<p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<h3 id="200-2026-09-01">[2.0.0] - 2026-09-01</h3>
+<h4 id="added">Added</h4>
+<h5 id="sips-system-protection-scheme">SIPS (System Protection Scheme)</h5>
+<ul>
+<li>Dedicated MTB SIPS signal (<code>mtb_s_sips</code>) and Integer-to-Binary decoder block in PowerFactory and PSCAD (#302)</li>
+<li>Separate generation and demand SIPS signals: <code>mtb_SIPS_g</code> (<code>out_sips_g</code>) and <code>mtb_SIPS_d</code> (<code>out_sips_d</code>), replacing the single <code>mtb_SIPS</code> signal (#310)</li>
+<li><code>SIPS_future_use</code> bit for future arming/enable logic, replacing <code>SIPS_notused</code> (#311)</li>
+<li><code>guideSIPS</code> function in the plotter for active power ceiling decoding from SIPS binary output (#300, #317)</li>
+<li>Ramping logic for SIPS release and reduction in <code>guideSIPS</code> (#325)</li>
+<li>Delayed SIPS ramp-down logic via <code>guideSIPS2</code> with configurable delay and linear down-ramp (#328, #329)</li>
+<li>SIPS demand test cases (1043, 1044, 1087, 1088) added to <code>figureSetup.csv</code> and <code>testcases.xlsx</code> (#317)</li>
+<li>SIPS figures with y-labels and PGB templates for generation and demand in <code>figureSetup.csv</code> (#302, #317)</li>
+</ul>
+<h5 id="new-signals-and-parameters">New Signals and Parameters</h5>
+<ul>
+<li>Q(U) droop signal (<code>QuDroop</code>) and <code>Qudroop0</code> initial setting for reactive power control (#202)</li>
+<li>Available power signal (<code>Pavail</code>) and <code>Pavail0</code> initial setting (#202)</li>
+<li>Main Transformer Grounding parameter (<code>MtrfrGnd</code>) with <code>MtrfrGnd0</code> initialization and output signal (#202)</li>
+</ul>
+<h5 id="plotter">Plotter</h5>
+<ul>
+<li>Multiprocessing support in the plotter for significantly faster report generation (#229, #230, #231, #232, #233, #234, #235, #238)</li>
+<li>New cursor metrics for evaluating simulation results (#188, #190, #191, #192, #194, #195, #197, #200)</li>
+<li>Ideal reference waveforms overlaid on figures (#188–#200)</li>
+<li>Multiple columns with legends in HTML reports (#179)</li>
+<li><code>psoutPathMTB</code> configuration option for when the MTB block is not on the PSCAD main canvas (#264)</li>
+<li>Automatic determination of the MTB location in <code>.psout</code> files (#270)</li>
+<li><code>findPsoutSignalPath</code> now returns all matching signal paths instead of only the first (#293)</li>
+<li>FRT state handling with voltage hysteresis and updated Iq0 calculation in <code>genGuideResults</code></li>
+</ul>
+<h5 id="pscad">PSCAD</h5>
+<ul>
+<li>Support for running PSCAD as an external client with configurable Fortran compiler and workspace settings via <code>config.ini</code> (#239)</li>
+<li><code>batch_execute_pscad.py</code> script for batch execution of PSCAD simulations to work around out-of-memory (OOM) issues (#243)</li>
+<li>PSCAD OOM recovery: <code>recover_psout_files.py</code> script to rename and recover <code>.psout</code> files after a PSCAD crash (#211, #213)</li>
+<li>CSV export of case rank and task ID for OOM recovery tracking (#211, #213)</li>
+<li>MTB can now be placed in a PSCAD subfolder rather than on the main canvas (#203)</li>
+<li>PGB (Plotter Group Block) synchronization with <code>figureSetup.csv</code> via <code>pscad_synchronize_pgbs.py</code>, including automatic disabling of unused signals (#273, #274)</li>
+<li>PSCAD tracing and state animation disabled by default; only in-use channels enabled (#263)</li>
+</ul>
+<h5 id="powerfactory">PowerFactory</h5>
+<ul>
+<li>Option to organise study cases and variations into a dedicated subfolder in PowerFactory (#319)</li>
+</ul>
+<h5 id="utility-scripts">Utility Scripts</h5>
+<ul>
+<li><code>list_psout_signals.py</code>: list all signals contained in a <code>.psout</code> file (#279)</li>
+<li><code>clean_project_definitions.py</code>: clean up project definitions in a PowerFactory project (#297)</li>
+<li><code>convert_psout_to_csv.py</code> (moved from root and renamed from <code>psout_to_csv.py</code>) (#283, #284)</li>
+</ul>
+<h5 id="co-location">Co-location</h5>
+<ul>
+<li>Initial framework for co-location case handling in <code>Case</code> and <code>PlantSettings</code> classes and <code>testcases.xlsx</code> (#300)</li>
+</ul>
+<h4 id="changed">Changed</h4>
+<h5 id="naming-and-terminology">Naming and Terminology</h5>
+<ul>
+<li>SIPS event types renamed for clarity: <code>SIPS</code> → <code>SIPS Generation</code> (RfG cases) and <code>SIPS Demand</code> (DCC cases) (#310, #317)</li>
+<li>Case names updated from <code>SystemGuard</code>/<code>SystemProtect</code> to <code>SIPS</code> for consistency (#202)</li>
+<li>Q(U) rise/fall time parameter renamed to <strong>Q(U) response time</strong> (#253)</li>
+<li>Unit measurement signal naming simplified: <code>$Unit$</code> replaced with <code>Unit</code> in PSCAD (#287)</li>
+<li><code>psout_to_csv.py</code> moved to <code>utility_scripts/</code> and renamed to <code>convert_psout_to_csv.py</code> (#283, #284)</li>
+<li><code>psoutRecovery</code> script renamed to <code>recover_psout_files.py</code> for consistency with naming conventions (#272)</li>
+</ul>
+<h5 id="powerfactory">PowerFactory</h5>
+<ul>
+<li>Updated to <strong>PowerFactory 2025 SP4</strong> (<code>execute_pf.py</code>) (#244)</li>
+<li>PowerFactory <code>.pfd</code> file exported in <strong>2025 format</strong> (#303)</li>
+</ul>
+<h5 id="pscad">PSCAD</h5>
+<ul>
+<li>Improved port handling to filter PSCAD connections based on the current user, preventing port conflicts in multi-user environments (#330)</li>
+<li>Optimized XML parsing in <code>_parseProjectXML</code> for improved performance and reduced latency when resolving PGB signal paths (#334)</li>
+<li>Enhanced <code>updateUMs</code> function for improved performance and flexibility; verbose output disabled by default (#334)</li>
+<li>Updated Fortran compiler version list in <code>config.ini</code> for clarity and accuracy (#335)</li>
+<li>Updated PSCAD setup example to reflect recent MTB changes (#337)</li>
+</ul>
+<h5 id="requirements">Requirements</h5>
+<ul>
+<li><code>requirements.txt</code> split into separate files for MTB and the plotter (#305, #306)</li>
+<li>Added <code>mhi.pscad</code> to requirements (#241)</li>
+<li>Relaxed version constraints for <code>plotly</code>, <code>kaleido</code>, and <code>tsdownsample</code> to allow newer releases</li>
+</ul>
+<h5 id="plotter">Plotter</h5>
+<ul>
+<li>Kaleido compatibility updated to support both the older fast version and the newer, slower version (#266, #323, #324)</li>
+<li>Removed deprecated <code>engine</code> parameter from <code>write_image</code> calls (#331)</li>
+<li><code>psoutPathMTB</code> configuration removed from <code>read_configs</code> (now determined automatically) (#270, #271)</li>
+</ul>
+<h5 id="configuration">Configuration</h5>
+<ul>
+<li><code>config.ini</code> documentation updated for clarity and accuracy (#336)</li>
+<li><code>config.ini</code> updated with examples for running PSCAD as an external client, configuring Fortran, and default GitHub project settings (#239, #246)</li>
+</ul>
+<h4 id="fixed">Fixed</h4>
+<h5 id="pscad-psout-processing">PSCAD / psout Processing</h5>
+<ul>
+<li><code>process_psout.py</code> fixed to correctly handle multi-dimensional PSCAD signal arrays (#214, #215)</li>
+<li>Fixed crash when <code>psoutPathMTB</code> is empty; missing signals in <code>.psout</code> are now ignored without exiting (#265)</li>
+<li>Fixed automatic PSCAD certificate acquisition to ensure the volley requirement is met (#240)</li>
+<li>Fixed <code>execute_pscad.py</code> to not crash when no Fortran version is specified (#258)</li>
+<li>Fixed <code>pscad_synchronize_pgbs.py</code> to execute correctly from the MTB folder (#281)</li>
+<li>Fixed <code>pscad_synchronize_pgbs.py</code> failure when the project was not saved before script execution (#288)</li>
+<li>Fixed PGB <code>mtb_s_pref_pu</code> that was accidentally disabled (#289)</li>
+</ul>
+<h5 id="powerfactory">PowerFactory</h5>
+<ul>
+<li>Fixed garbage output in MTB <code>execute.ComPython</code> (line 218) (#207)</li>
+<li>Fixed Check PowerFactory Model script for state variable derivatives (#208)</li>
+<li>Fixed Main Transformer Grounding (<code>MtrfrGnd</code>) condition check in setup function (#262)</li>
+<li>Fixed logic for DCC cases where <code>Pavail0</code> and <code>MtrfrGnd0</code> are not used in the test case sheet (#236)</li>
+</ul>
+<h5 id="plotter-html-reports">Plotter / HTML Reports</h5>
+<ul>
+<li>Fixed first HTML plot cell being too wide before the browser window is resized (#186)</li>
+<li>Fixed image plots broken by the introduction of multiple-column HTML layout (#185)</li>
+<li>Fixed duplicate signal names in <code>process_psout.py</code> (#183)</li>
+<li>Fixed default Unit Measurement EMT signal name (#182)</li>
+<li>Fixed bug with non-legacy naming in <code>guide_functions</code> library (#299)</li>
+<li>Fixed <code>psout_to_csv.py</code> that was broken after <code>process_psout.py</code> was updated (#290)</li>
+<li>Fixed HTML syntax error: missing closing tag on the <code>mtb.css</code> stylesheet link (#327)</li>
+<li>Fixed array conversion to use <code>np.array</code> for compatibility with pandas 2.0+ (#332)</li>
+<li>Suppressed spurious warnings from <code>choreographer.utils._tmpfile</code> logger (#333)</li>
+</ul>
+<h5 id="utility-scripts">Utility Scripts</h5>
+<ul>
+<li>Fixed <code>compare_component_data_with_pscad.py</code> to ignore geometric models (#189)</li>
+<li>Fixed <code>get_dsl_checksums.py</code> minor bug (#180)</li>
+<li>Fixed <code>sys.exit(1)</code> call that incorrectly used <code>os.exit(1)</code> (#296)</li>
+</ul>
+<h5 id="general">General</h5>
+<ul>
+<li>Fixed Python 3.7.x compatibility issue caused by <code>pypdf</code> (#267)</li>
+<li>Fixed <code>Pavail0</code> assignment logic in the setup function (#202)</li>
+<li>Fixed bug in the test case sheet for custom cases (#242)</li>
+</ul>
+<hr>
+<h3 id="112-2025-06-18">[1.1.2] - 2025-06-18</h3>
+<p><em>See repository history for earlier release notes.</em></p>
 <hr>
 <p>For further questions or help, please check if the <a href="https://github.com/Energinet-AIG/MTB/blob/main/README.md">README</a> or the <a href="https://github.com/Energinet-AIG/MTB/wiki">Quickstart Guides</a> contains the answer.</p>
 <p>Otherwise, please contact the Energinet simulation model team: <a href="mailto:simuleringsmodeller@energinet.dk">simuleringsmodeller@energinet.dk</a></p>
