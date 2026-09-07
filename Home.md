@@ -23,7 +23,7 @@ MTB includes predefined case sets for:
 
 <p align="center">
 	<!-- <img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="800" height="210" alt="MTB workflow from testcase workbook to simulation and plotting"> -->
-	<img width="10000" alt="image" src="https://github.com/user-attachments/assets/0e8cb9a1-f024-4b21-bc7a-244489a544b4" />
+	<img width="1000" alt="image" src="https://github.com/user-attachments/assets/05d8f5a6-1d3a-4c0e-ad5c-89130e48a134" />
 </p>
 
 ## MTB Quickstart [Wiki ](https://github.com/Energinet-SimTools/MTB/wiki)Guides
