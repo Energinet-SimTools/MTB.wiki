@@ -37,6 +37,7 @@ BROWSER_CANDIDATES = [
 
 # Pages stitched in this order; _Footer.md is excluded (appended once at end)
 PAGE_ORDER = [
+    "../MTB/CHANGELOG.md",
     "Home.md",
     "1.-Quickstart-Testcases-Workbook-Guide.md",
     "2.-Quickstart-PowerFactory-Guide.md",
@@ -46,7 +47,6 @@ PAGE_ORDER = [
     "6.-Quickstart-Cursor-Metrics.md",
     "7.-Quickstart-Python-Utility-Scripts.md",
     "A.-Working-with-.psout-files.md",
-    "../MTB/CHANGELOG.md",
 ]
 
 FOOTER_FILE = "_Footer.md"
@@ -367,7 +367,7 @@ def build_html_document(markdown: str, include_cover: bool = False) -> str:
         .cover-title {{ color: #02525e; font-size: 34pt; font-weight: 700; margin: 0 0 18mm 0; }}
         .cover-graphic {{ margin: 5mm 0 18mm 0; max-width: 100%; max-height: 165mm; object-fit: contain; }}
         .cover-logo {{ border-top: 2px solid #00847c; color: #02525e; font-size: 24pt; font-weight: 700; letter-spacing: 0.02em; margin-top: auto; padding-top: 8mm; width: 70%; }}
-        .cover-logo-image {{ margin-top: auto; max-width: 90mm; }}
+        .cover-logo-image {{ margin-top: auto; max-width: 170mm; }}
         .document-content {{ position: relative; }}
     h1, h2, h3, h4, h5, h6 {{ color: #02525e; page-break-after: avoid; }}
     h1 {{ font-size: 24pt; border-bottom: 2px solid #00847c; padding-bottom: 0.2em; }}

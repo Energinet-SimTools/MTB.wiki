@@ -1,3 +1,145 @@
+## Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+### [2.0.0] - 2026-09-07
+
+#### Added
+
+##### SIPS (System Protection Scheme)
+- Dedicated MTB SIPS signal (`mtb_s_sips`) and Integer-to-Binary decoder block in PowerFactory and PSCAD (#302)
+- Separate generation and demand SIPS signals: `mtb_SIPS_g` (`out_sips_g`) and `mtb_SIPS_d` (`out_sips_d`), replacing the single `mtb_SIPS` signal (#310)
+- `SIPS_future_use` bit for future arming/enable logic, replacing `SIPS_notused` (#311)
+- `guideSIPS` function in the plotter for active power ceiling decoding from SIPS binary output (#300, #317)
+- Ramping logic for SIPS release and reduction in `guideSIPS` (#325)
+- Delayed SIPS ramp-down logic via `guideSIPS2` with configurable delay and linear down-ramp (#328, #329)
+- SIPS demand test cases (1043, 1044, 1087, 1088) added to `figureSetup.csv` and `testcases.xlsx` (#317)
+- SIPS figures with y-labels and PGB templates for generation and demand in `figureSetup.csv` (#302, #317)
+
+##### New Signals and Parameters
+- Q(U) droop signal (`QuDroop`) and `Qudroop0` initial setting for reactive power control (#202)
+- Available power signal (`Pavail`) and `Pavail0` initial setting (#202)
+- Main Transformer Grounding parameter (`MtrfrGnd`) with `MtrfrGnd0` initialization and output signal (#202)
+
+##### Plotter
+- Multiprocessing support in the plotter for significantly faster report generation (#229, #230, #231, #232, #233, #234, #235, #238)
+- New cursor metrics for evaluating simulation results (#188, #190, #191, #192, #194, #195, #197, #200)
+- Ideal reference waveforms overlaid on figures (#188–#200)
+- Multiple columns with legends in HTML reports (#179)
+- `psoutPathMTB` configuration option for when the MTB block is not on the PSCAD main canvas (#264)
+- Automatic determination of the MTB location in `.psout` files (#270)
+- `findPsoutSignalPath` now returns all matching signal paths instead of only the first (#293)
+- FRT state handling with voltage hysteresis and updated Iq0 calculation in `genGuideResults`
+
+##### PSCAD
+- Support for running PSCAD as an external client with configurable Fortran compiler and workspace settings via `config.ini` (#239)
+- `batch_execute_pscad.py` script for batch execution of PSCAD simulations to work around out-of-memory (OOM) issues (#243)
+- PSCAD OOM recovery: `recover_psout_files.py` script to rename and recover `.psout` files after a PSCAD crash (#211, #213)
+- CSV export of case rank and task ID for OOM recovery tracking (#211, #213)
+- MTB can now be placed in a PSCAD subfolder rather than on the main canvas (#203)
+- PGB (Plotter Group Block) synchronization with `figureSetup.csv` via `pscad_synchronize_pgbs.py`, including automatic disabling of unused signals (#273, #274)
+- PSCAD tracing and state animation disabled by default; only in-use channels enabled (#263)
+
+##### PowerFactory
+- Option to organise study cases and variations into a dedicated subfolder in PowerFactory (#319)
+
+##### Utility Scripts
+- `list_psout_signals.py`: list all signals contained in a `.psout` file (#279)
+- `clean_project_definitions.py`: clean up project definitions in a PowerFactory project (#297)
+- `convert_psout_to_csv.py` (moved from root and renamed from `psout_to_csv.py`) (#283, #284)
+
+##### Co-location
+- Initial framework for co-location case handling in `Case` and `PlantSettings` classes and `testcases.xlsx` (#300)
+
+#### Changed
+
+##### Naming and Terminology
+- SIPS event types renamed for clarity: `SIPS` → `SIPS Generation` (RfG cases) and `SIPS Demand` (DCC cases) (#310, #317)
+- Case names updated from `SystemGuard`/`SystemProtect` to `SIPS` for consistency (#202)
+- Q(U) rise/fall time parameter renamed to **Q(U) response time** (#253)
+- Unit measurement signal naming simplified: `$Unit$` replaced with `Unit` in PSCAD (#287)
+- `psout_to_csv.py` moved to `utility_scripts/` and renamed to `convert_psout_to_csv.py` (#283, #284)
+- `psoutRecovery` script renamed to `recover_psout_files.py` for consistency with naming conventions (#272)
+
+##### PowerFactory
+- Updated to **PowerFactory 2025 SP4** (`execute_pf.py`) (#244)
+- PowerFactory `.pfd` file exported in **2025 format** (#303)
+
+##### PSCAD
+- Improved port handling to filter PSCAD connections based on the current user, preventing port conflicts in multi-user environments (#330)
+- Optimized XML parsing in `_parseProjectXML` for improved performance and reduced latency when resolving PGB signal paths (#334)
+- Enhanced `updateUMs` function for improved performance and flexibility; verbose output disabled by default (#334)
+- Updated Fortran compiler version list in `config.ini` for clarity and accuracy (#335)
+- Updated PSCAD setup example to reflect recent MTB changes (#337)
+
+##### Requirements
+- `requirements.txt` split into separate files for MTB and the plotter (#305, #306)
+- Added `mhi.pscad` to requirements (#241)
+- Relaxed version constraints for `plotly`, `kaleido`, and `tsdownsample` to allow newer releases
+
+##### Plotter
+- Kaleido compatibility updated to support both the older fast version and the newer, slower version (#266, #323, #324)
+- Removed deprecated `engine` parameter from `write_image` calls (#331)
+- `psoutPathMTB` configuration removed from `read_configs` (now determined automatically) (#270, #271)
+
+##### Configuration
+- `config.ini` documentation updated for clarity and accuracy (#336)
+- `config.ini` updated with examples for running PSCAD as an external client, configuring Fortran, and default GitHub project settings (#239, #246)
+
+##### Documentation
+- Reworked the README to provide a clearer MTB overview, workflow, documentation links, requirements, release notes, contribution guidance, and contact details (#339, #340, #341)
+- Added a workflow illustration and an annotated HTML report example to the README (#339, #340, #341)
+- Corrected the `.bz2` compression extension in the `psout_to_csv.py` help text (#338)
+
+#### Fixed
+
+##### PSCAD / psout Processing
+- `process_psout.py` fixed to correctly handle multi-dimensional PSCAD signal arrays (#214, #215)
+- Fixed crash when `psoutPathMTB` is empty; missing signals in `.psout` are now ignored without exiting (#265)
+- Fixed automatic PSCAD certificate acquisition to ensure the volley requirement is met (#240)
+- Fixed `execute_pscad.py` to not crash when no Fortran version is specified (#258)
+- Fixed `pscad_synchronize_pgbs.py` to execute correctly from the MTB folder (#281)
+- Fixed `pscad_synchronize_pgbs.py` failure when the project was not saved before script execution (#288)
+- Fixed PGB `mtb_s_pref_pu` that was accidentally disabled (#289)
+
+##### PowerFactory
+- Fixed garbage output in MTB `execute.ComPython` (line 218) (#207)
+- Fixed Check PowerFactory Model script for state variable derivatives (#208)
+- Fixed Main Transformer Grounding (`MtrfrGnd`) condition check in setup function (#262)
+- Fixed logic for DCC cases where `Pavail0` and `MtrfrGnd0` are not used in the test case sheet (#236)
+
+##### Plotter / HTML Reports
+- Fixed first HTML plot cell being too wide before the browser window is resized (#186)
+- Fixed image plots broken by the introduction of multiple-column HTML layout (#185)
+- Fixed duplicate signal names in `process_psout.py` (#183)
+- Fixed default Unit Measurement EMT signal name (#182)
+- Fixed bug with non-legacy naming in `guide_functions` library (#299)
+- Fixed `psout_to_csv.py` that was broken after `process_psout.py` was updated (#290)
+- Fixed HTML syntax error: missing closing tag on the `mtb.css` stylesheet link (#327)
+- Fixed array conversion to use `np.array` for compatibility with pandas 2.0+ (#332)
+- Suppressed spurious warnings from `choreographer.utils._tmpfile` logger (#333)
+
+##### Utility Scripts
+- Fixed `compare_component_data_with_pscad.py` to ignore geometric models (#189)
+- Fixed `get_dsl_checksums.py` minor bug (#180)
+- Fixed `sys.exit(1)` call that incorrectly used `os.exit(1)` (#296)
+
+##### General
+- Fixed Python 3.7.x compatibility issue caused by `pypdf` (#267)
+- Fixed `Pavail0` assignment logic in the setup function (#202)
+- Fixed bug in the test case sheet for custom cases (#242)
+
+---
+
+### [1.1.2] - 2025-06-18
+
+_See repository history for earlier release notes._
+
+---
+
 ## Welcome to the MTB
 
 **MTB** (**M**odel **T**est **B**ench) is a test bench for automating grid compliance simulation studies in both PowerFactory and PSCAD, with external plotting and comparison of RMS and EMT results. MTB is intended to help facility owners and model providers evaluate simulation model behaviour in the context of Danish grid-code requirements and Energinet simulation model requirements.
@@ -16,15 +158,15 @@ MTB includes predefined case sets for:
 2. Set up the MTB in PowerFactory and execute the selected simulation cases
 3. Set up the MTB in PSCAD and execute the selected simulation cases
 4. Plot and compare RMS and EMT results making use of among other things, analytically calculated guide curves, cursor metrics, and visual inspection
-5. Determine if the plant models adheres to the applicable grid code
 
-<p align="center">
-	<!-- <img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="800" height="210" alt="MTB workflow from testcase workbook to simulation and plotting"> -->
-	<img width="800" alt="image" src="https://github.com/user-attachments/assets/44053f91-117f-48ea-a00d-b809bd5db55a" />
-</p>
 
 > [!IMPORTANT]
 > Using MTB is not a guarantee of model compliance. The plant owner remains responsible for ensuring that models comply with the requirements applicable at any time.
+
+<p align="center">
+	<!-- <img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="800" height="210" alt="MTB workflow from testcase workbook to simulation and plotting"> -->
+	<img width="10000" alt="image" src="https://github.com/user-attachments/assets/0e8cb9a1-f024-4b21-bc7a-244489a544b4" />
+</p>
 
 ### MTB Quickstart [Wiki ](https://github.com/Energinet-SimTools/MTB/wiki)Guides
 
@@ -1489,11 +1631,13 @@ Applies a simple first-order low-pass filter to a guide signal. The helper is us
 
 The filter is configured from a cut-off frequency `fc` and sampling frequency `fs`.
 
+
 #### 5.3.2 guideDelay<a name="guideDelay"></a>
 
 Applies a fixed signal delay of `Td` seconds using the simulation sampling time `Ts`. Samples before the delayed signal becomes available are held at the initial value.
 
 This helper is used for delayed frequency response and delayed SIPS guide curves.
+
 
 ### 5.4 Dedicated Guide Functions
 
@@ -1511,13 +1655,14 @@ where $m$ is in pu/min before conversion to pu/s, and $P_n$ is the nominal plant
 
 This guide is based on a linear approximation of active power ramping for power-generating modules according to [RfG (EU) 2016/631](https://eur-lex.europa.eu/eli/reg/2016/631/oj/eng), Article 15.6 (e), and the [Energinet NC RfG](https://en.energinet.dk/media/qbpndaxk/26_06860-2-nc-rfg-national-requirements-for-grid-connection-of-generation-facilities-version-6-17-04-2026.pdf) requirements.
 
-Example: **Rank 11: RfG_P_step_up_0.0_0.5, Figure Ppoc** for upward active power regulation.
+**Example: Rank 11: RfG_P_step_up_0.0_0.5, Figure Ppoc** for upward active power regulation.
 
-<img alt="image" src="https://github.com/user-attachments/assets/ccc3eac9-4fa0-4df0-aa7d-8d538c3975aa" />
+<img width="1000" alt="Rank_11-RfG_P_step_up_0 0_0 5-Plot-Ppoc" src="https://github.com/user-attachments/assets/e73418eb-0c3f-474d-984b-dc8ccfe7fa38" />
 
-Example: **Rank 14: RfG_P_step_down_1.0_0.7, Figure Ppoc** for downward active power regulation.
+**Example: Rank 14: RfG_P_step_down_1.0_0.7, Figure Ppoc** for downward active power regulation.
 
-<img alt="image" src="https://github.com/user-attachments/assets/fc5a7dd4-3140-4383-93ce-b58494f6e967" />
+<img width="1000" alt="Rank_14-RfG_P_step_down_1 0_0 7-Plot-Ppoc" src="https://github.com/user-attachments/assets/a1b11767-60c4-49d7-828b-2fb5a3f2a52c" />
+
 
 #### 5.4.2 guidePramp2<a name="guidePramp2"></a>
 
@@ -1525,12 +1670,10 @@ Calculates `P_pu_PoC_Ramp` using a sample-by-sample difference equation instead 
 
 The active power reference is clipped to the available active power signal, `MTB\mtb_s_pavail_pu`, before ramping. This makes the function suitable for cases where available power changes dynamically, for example due to reduced irradiation or wind speed.
 
-Example: **Rank 109: RfG_Pavail_step_P_step_up_05_10, Figure Ppoc**.
+**Example: Rank 109: RfG_Pavail_step_P_step_up_05_10, Figure Ppoc**
 
-<img alt="image" src="https://github.com/user-attachments/assets/4ea433fe-506c-43da-8e2e-79651348191b" />
+<img width="1000" alt="Rank_109-RfG_Pavail_step_P_step_up_05_10-Plot-Ppoc" src="https://github.com/user-attachments/assets/9770a9ec-a3fa-46a8-a5b3-f73c8750c2bf" />
 
-> [!NOTE]
-> For the example above, the EMT result limits at the wrong `Pavail` value, while both the EMT and RMS active power ramping responses fail at 40 s, when `Pavail` is set to 1.0 pu.
 
 #### 5.4.3 guideLFSMRamp<a name="guideLFSMRamp"></a>
 
@@ -1545,11 +1688,10 @@ The function uses a hysteresis band around 50 Hz:
 
 When ramping is active, the output follows the active power reference at the same ramp-rate limit used by `guidePramp2`. When LFSM is active, the output is calculated by `guideLFSM`.
 
+
 #### 5.4.4 guideLFSM<a name="guideLFSM"></a>
 
 Calculates the LFSM-O or LFSM-U guide value for active power based on the measured frequency `pll_f_hz`.
-
-<img alt="image" src="https://github.com/user-attachments/assets/5962bcaf-4e4c-4d85-adbc-e76575717ca8" />
 
 The DK1 and DK2 LFSM thresholds, see [Energinet NC RfG](https://en.energinet.dk/media/qbpndaxk/26_06860-2-nc-rfg-national-requirements-for-grid-connection-of-generation-facilities-version-6-17-04-2026.pdf) are selected from the test settings:
 
@@ -1560,12 +1702,15 @@ The DK1 and DK2 LFSM thresholds, see [Energinet NC RfG](https://en.energinet.dk/
 
 If FSM is enabled through `Pmode == LFSM+FSM`, `guideLFSM` first calls `guideFSM` and then applies the LFSM limit.
 
-Example: **Rank 19: RfG_LFSM-OU_step1, Figure Ppoc**.
+**Example: Rank 19: RfG_LFSM-OU_step1, Figure Ppoc**
 
-<img alt="image" src="https://github.com/user-attachments/assets/acf30c4d-dab3-4dd7-a9bf-4b874ba3d415" />
+<img width="1000" alt="Rank_19-RfG_LFSM-OU_step1-Plot-F" src="https://github.com/user-attachments/assets/2a916689-89fb-4b36-91a7-73f155f63593" />
+
+<img width="1000" alt="Rank_19-RfG_LFSM-OU_step1-Plot-Ppoc" src="https://github.com/user-attachments/assets/e5b79f14-e8da-4253-8250-1306fd11c979" />
 
 > [!NOTE]
 > LFSM cases can produce both `P_pu_LFSM_FFR` for fast-acting LFSM controllers and `P_pu_LFSM_Ramp` for slower ramp-limited response when the system frequency returns to 50 Hz.
+
 
 #### 5.4.5 guideFSM<a name="guideFSM"></a>
 
@@ -1573,12 +1718,12 @@ Calculates the FSM droop response used by `guideLFSM` when `Pmode == LFSM+FSM`. 
 
 The function applies the configured FSM droop around 50 Hz and clamps the result to +/-10% of the reference active power.
 
-Example: **Rank 17: ION_RfG_FSM_step1-Plot-Ppoc**.
+**Example: Rank 17: ION_RfG_FSM_step1-Plot-Ppoc**
 
-<img alt="image" src="https://github.com/user-attachments/assets/a92672be-60c0-4e19-b19c-5320d3bf5da6" />
+<img width="1000" alt="Rank_17-RfG_FSM_step1-Plot-F" src="https://github.com/user-attachments/assets/cb90a7b8-ac60-4190-a3f0-958a35fac937" />
 
-> [!NOTE]
-> For this example, the FSM droop value supplied by the plant owner in the documentation did not match the FSM droop value implemented in the RMS and EMT models.
+<img width="1000" alt="Rank_17-RfG_FSM_step1-Plot-Ppoc" src="https://github.com/user-attachments/assets/67979218-e362-4232-8c51-8a0626b32ee6" />
+
 
 #### 5.4.6 guideQU<a name="guideQU"></a>
 
@@ -1600,10 +1745,10 @@ The output is limited to the nominal reactive power range:
 
 $$
 Q_{\text{new}} = \begin{cases}
-+Q_{\text{nom}} & \text{if } Q_{\text{ref}} + \Delta Q > Q_{\text{nom}} \\
--Q_{\text{nom}} & \text{if } Q_{\text{ref}} + \Delta Q < -Q_{\text{nom}} \\
-Q_{\text{ref}} + \Delta Q & \text{otherwise}
-\end{cases}
+                   +Q_{\text{nom}} & \text{if } Q_{\text{ref}} + \Delta Q > Q_{\text{nom}} \\
+                   -Q_{\text{nom}} & \text{if } Q_{\text{ref}} + \Delta Q < -Q_{\text{nom}} \\
+                  Q_{\text{ref}} + \Delta Q & \text{otherwise}
+                \end{cases}
 $$
 
 > [!NOTE]
@@ -1615,12 +1760,21 @@ $$
 
 <br>
 
-Example: **Rank 38: RfG_Ucontrol_Scmin**.
+**Example: Rank 40: RfG_Ucontrol_Scmax**
 
-<img alt="image" src="https://github.com/user-attachments/assets/0c1dc124-c837-4470-b9dc-575ca53341a2" />
+<img width="1000" alt="Rank_40-RfG_Ucontrol_Scmax-Plot-Vpg" src="https://github.com/user-attachments/assets/9584dbf8-0b9a-468f-8adc-07e2ff27971c" />
+
+<img width="1000" alt="Rank_40-RfG_Ucontrol_Scmax-Plot-Qpoc" src="https://github.com/user-attachments/assets/59690f15-4850-4c1a-8d7f-071f66a163cc" />
+
+**Example: Rank 38: RfG_Ucontrol_Scmin**
+
+<img width="1000" alt="Rank_38-RfG_Ucontrol_Scmin-Plot-Vpg" src="https://github.com/user-attachments/assets/9ea05635-de1e-4331-b57f-22184a93347c" />
+
+<img width="1000" alt="Rank_38-RfG_Ucontrol_Scmin-Plot-Qpoc" src="https://github.com/user-attachments/assets/e4aa28fc-0989-4f57-baf9-23d65a89f60f" />
 
 > [!NOTE]
-> The guide output above has large overshoots and should not be treated as an ideal guide response. It uses a hard-coded low-pass filter and is not tuned for a specific minimum SCR value. Response overshoot should be limited to less than 20%.
+> The guide output above has large overshoots and should not be treated as an ideal guide response. It uses a hard-coded low-pass filter and is not tuned for a specific minimum SCR value. Response overshoot should be limited to less than 20%. In the plots above it is interesting to note that although the equivalent Thévening voltage of the grid is stepped, it is difficult to observe at the PoC due to the fact that the injection of reactive power has an immediate supporting effect on the PoC voltage. The PoC voltage is thus observed as have pulses, exacerbating the reactive power overshoot.
+
 
 #### 5.4.7 guideQpf<a name="guideQpf"></a>
 
@@ -1634,19 +1788,20 @@ $$
 
 The result is clipped to +/-0.33 pu.
 
-Example: **Rank 55: RfG_Qpf_PFref-change**.
+**Example: Rank 55: RfG_Qpf_PFref-change**
 
-<img alt="image" src="https://github.com/user-attachments/assets/4ecbe901-e612-493b-820b-426010b38ed5" />
-
-<br>
-
-Example: **Rank 56: RfG_Qpf_Pref-change**.
-
-<img alt="image" src="https://github.com/user-attachments/assets/8d384254-276f-4a0f-ace5-f9ab79835328" />
+<img width="1000" alt="Rank_55-RfG_Qpf_PFref-change-Plot-Qpoc" src="https://github.com/user-attachments/assets/b4196537-599e-45a2-ac9a-a0b25bb32251" />
 
 <br>
 
-<img alt="image" src="https://github.com/user-attachments/assets/1bdc6440-c1ee-426b-bcc0-50b064578c14" />
+**Example: Rank 56: RfG_Qpf_Pref-change**
+
+<img width="1000" alt="Rank_56-RfG_Qpf_Pref-change-Plot-Ppoc" src="https://github.com/user-attachments/assets/da76f9be-99a3-44dc-af5b-aa7dcca5cd2e" />
+
+<br>
+
+<img width="1000" alt="Rank_56-RfG_Qpf_Pref-change-Plot-Qpoc" src="https://github.com/user-attachments/assets/8227b89c-3207-4577-a141-06a987be6921" />
+
 
 #### 5.4.8 guideFFC<a name="guideFFC"></a>
 
@@ -1680,13 +1835,25 @@ If `Upos <= 0.5`, the FFC contribution is limited to `1.0 + Iq0`.
   </tr>
 </table>
 
-Example: **Rank 67: ION_RfG_Fault_3_0-Plot-Ireactive** and experimental **ION_RfG_Fault_3_0-Plot-Iactive**.
+**Example: Rank 70: RfG_Fault_3_0** 
 
-<img alt="Rank_67-ION_RfG_Fault_3_0-Plot-Ireactive" src="https://github.com/user-attachments/assets/292188e1-d882-418e-9dc0-97f698e18ec1" />
-<img alt="Rank_67-ION_RfG_Fault_3_0-Plot-Iactive" src="https://github.com/user-attachments/assets/18e1b954-2a2b-4e4b-ba74-ac4150403e64" />
+<img width="1000" alt="Rank_70-RfG_Fault_3_0-Plot-Ireactive" src="https://github.com/user-attachments/assets/7682b2b3-8520-4347-b0a3-b4f26a54933c" />
 
-> [!NOTE]
-> The active current shown during the fault is experimental. It estimates the current available to provide frequency support during the fault and is not part of the grid codes.
+**Example: Rank 71: RfG_Fault_3_20**
+
+<img width="1000" alt="Rank_71-RfG_Fault_3_20-Plot-Ireactive" src="https://github.com/user-attachments/assets/6c030deb-7926-4c55-b9a4-6a8f248b879f" />
+
+**Example: Rank 72: RfG_Fault_3_40**
+
+<img width="1000" alt="Rank_72-RfG_Fault_3_40-Plot-Ireactive" src="https://github.com/user-attachments/assets/19b66d0a-9067-4ed3-ab98-4c9a858ad102" />
+
+**Example: Rank 73: RfG_Fault_3_60**
+
+<img width="1000" alt="Rank_73-RfG_Fault_3_60-Plot-Ireactive" src="https://github.com/user-attachments/assets/2baca7c5-de05-4544-824f-c97419020af5" />
+
+**Example: Rank 88: RfG_Voltage-support**
+
+<img width="1000" alt="Rank_88-RfG_Voltage-support-Plot-Ireactive" src="https://github.com/user-attachments/assets/a96c20a5-7f79-4f12-8d46-7cefa545df1f" />
 
 #### 5.4.9 guideSIPS<a name="guideSIPS"></a>
 
@@ -1714,6 +1881,13 @@ For the fast SIPS guide curve:
 
 This guide curve represents a fast response with no intentional delay.
 
+**Example: Rank 58: RfG_SIPS_QU**
+
+<img width="1000" alt="Rank_58-RfG_SIPS_QU-Plot-Ppoc" src="https://github.com/user-attachments/assets/76855c11-343a-4cc6-8c8b-3aba8aef3c05" />
+
+> [!NOTE]
+> For the example above, the EMT result limits are wrong and fails at 45 s, whilst there are no RMS output.
+
 #### 5.4.10 guideSIPS2<a name="guideSIPS2"></a>
 
 Calculates the delayed SIPS guide curve, plotted as `P_pu_PoC_1s`. It uses the same SIPS bitfield decoding and step mapping as `guideSIPS`, but changes the dynamic response for reductions.
@@ -1735,6 +1909,13 @@ The delayed SIPS response is calculated as follows:
 6. When SIPS is released, ramp active power back up using `min(0.2 pu/min, 60 MW/min)`.
 
 `guideSIPS2` is useful for comparing model behaviour against a delayed response requirement where the response should not be instantaneous, but should ramp linearly after the delay has elapsed.
+
+**Example: Rank 58: RfG_SIPS_QU** (_shown both the fast and delayed and linear ramped response_)
+
+<img width="1000" alt="Rank_58-RfG_SIPS_QU-Plot-Ppoc_2" src="https://github.com/user-attachments/assets/8c5705e2-f070-4375-bd24-b9068b6653c0" />
+
+> [!NOTE]
+> For the example above, the EMT SIPS limits are wrong and the simulations fails at 45 s. Furthermore, there are no RMS output for this case.
 
 ---
 
@@ -2283,143 +2464,6 @@ Out[2]: ['External_Grid\\MTB']
 In [3]: findPsoutSignalPath('..\\export\\MTB_27042026160858\\Solbakke_88.psout','fft_pos_Id_pu')
 Out[3]: ['Unit', 'MTB', 'Unit_2', 'Unit_1']
 ```
-
----
-
-## Changelog
-
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-### [2.0.0] - 2026-09-01
-
-#### Added
-
-##### SIPS (System Protection Scheme)
-- Dedicated MTB SIPS signal (`mtb_s_sips`) and Integer-to-Binary decoder block in PowerFactory and PSCAD (#302)
-- Separate generation and demand SIPS signals: `mtb_SIPS_g` (`out_sips_g`) and `mtb_SIPS_d` (`out_sips_d`), replacing the single `mtb_SIPS` signal (#310)
-- `SIPS_future_use` bit for future arming/enable logic, replacing `SIPS_notused` (#311)
-- `guideSIPS` function in the plotter for active power ceiling decoding from SIPS binary output (#300, #317)
-- Ramping logic for SIPS release and reduction in `guideSIPS` (#325)
-- Delayed SIPS ramp-down logic via `guideSIPS2` with configurable delay and linear down-ramp (#328, #329)
-- SIPS demand test cases (1043, 1044, 1087, 1088) added to `figureSetup.csv` and `testcases.xlsx` (#317)
-- SIPS figures with y-labels and PGB templates for generation and demand in `figureSetup.csv` (#302, #317)
-
-##### New Signals and Parameters
-- Q(U) droop signal (`QuDroop`) and `Qudroop0` initial setting for reactive power control (#202)
-- Available power signal (`Pavail`) and `Pavail0` initial setting (#202)
-- Main Transformer Grounding parameter (`MtrfrGnd`) with `MtrfrGnd0` initialization and output signal (#202)
-
-##### Plotter
-- Multiprocessing support in the plotter for significantly faster report generation (#229, #230, #231, #232, #233, #234, #235, #238)
-- New cursor metrics for evaluating simulation results (#188, #190, #191, #192, #194, #195, #197, #200)
-- Ideal reference waveforms overlaid on figures (#188–#200)
-- Multiple columns with legends in HTML reports (#179)
-- `psoutPathMTB` configuration option for when the MTB block is not on the PSCAD main canvas (#264)
-- Automatic determination of the MTB location in `.psout` files (#270)
-- `findPsoutSignalPath` now returns all matching signal paths instead of only the first (#293)
-- FRT state handling with voltage hysteresis and updated Iq0 calculation in `genGuideResults`
-
-##### PSCAD
-- Support for running PSCAD as an external client with configurable Fortran compiler and workspace settings via `config.ini` (#239)
-- `batch_execute_pscad.py` script for batch execution of PSCAD simulations to work around out-of-memory (OOM) issues (#243)
-- PSCAD OOM recovery: `recover_psout_files.py` script to rename and recover `.psout` files after a PSCAD crash (#211, #213)
-- CSV export of case rank and task ID for OOM recovery tracking (#211, #213)
-- MTB can now be placed in a PSCAD subfolder rather than on the main canvas (#203)
-- PGB (Plotter Group Block) synchronization with `figureSetup.csv` via `pscad_synchronize_pgbs.py`, including automatic disabling of unused signals (#273, #274)
-- PSCAD tracing and state animation disabled by default; only in-use channels enabled (#263)
-
-##### PowerFactory
-- Option to organise study cases and variations into a dedicated subfolder in PowerFactory (#319)
-
-##### Utility Scripts
-- `list_psout_signals.py`: list all signals contained in a `.psout` file (#279)
-- `clean_project_definitions.py`: clean up project definitions in a PowerFactory project (#297)
-- `convert_psout_to_csv.py` (moved from root and renamed from `psout_to_csv.py`) (#283, #284)
-
-##### Co-location
-- Initial framework for co-location case handling in `Case` and `PlantSettings` classes and `testcases.xlsx` (#300)
-
-#### Changed
-
-##### Naming and Terminology
-- SIPS event types renamed for clarity: `SIPS` → `SIPS Generation` (RfG cases) and `SIPS Demand` (DCC cases) (#310, #317)
-- Case names updated from `SystemGuard`/`SystemProtect` to `SIPS` for consistency (#202)
-- Q(U) rise/fall time parameter renamed to **Q(U) response time** (#253)
-- Unit measurement signal naming simplified: `$Unit$` replaced with `Unit` in PSCAD (#287)
-- `psout_to_csv.py` moved to `utility_scripts/` and renamed to `convert_psout_to_csv.py` (#283, #284)
-- `psoutRecovery` script renamed to `recover_psout_files.py` for consistency with naming conventions (#272)
-
-##### PowerFactory
-- Updated to **PowerFactory 2025 SP4** (`execute_pf.py`) (#244)
-- PowerFactory `.pfd` file exported in **2025 format** (#303)
-
-##### PSCAD
-- Improved port handling to filter PSCAD connections based on the current user, preventing port conflicts in multi-user environments (#330)
-- Optimized XML parsing in `_parseProjectXML` for improved performance and reduced latency when resolving PGB signal paths (#334)
-- Enhanced `updateUMs` function for improved performance and flexibility; verbose output disabled by default (#334)
-- Updated Fortran compiler version list in `config.ini` for clarity and accuracy (#335)
-- Updated PSCAD setup example to reflect recent MTB changes (#337)
-
-##### Requirements
-- `requirements.txt` split into separate files for MTB and the plotter (#305, #306)
-- Added `mhi.pscad` to requirements (#241)
-- Relaxed version constraints for `plotly`, `kaleido`, and `tsdownsample` to allow newer releases
-
-##### Plotter
-- Kaleido compatibility updated to support both the older fast version and the newer, slower version (#266, #323, #324)
-- Removed deprecated `engine` parameter from `write_image` calls (#331)
-- `psoutPathMTB` configuration removed from `read_configs` (now determined automatically) (#270, #271)
-
-##### Configuration
-- `config.ini` documentation updated for clarity and accuracy (#336)
-- `config.ini` updated with examples for running PSCAD as an external client, configuring Fortran, and default GitHub project settings (#239, #246)
-
-#### Fixed
-
-##### PSCAD / psout Processing
-- `process_psout.py` fixed to correctly handle multi-dimensional PSCAD signal arrays (#214, #215)
-- Fixed crash when `psoutPathMTB` is empty; missing signals in `.psout` are now ignored without exiting (#265)
-- Fixed automatic PSCAD certificate acquisition to ensure the volley requirement is met (#240)
-- Fixed `execute_pscad.py` to not crash when no Fortran version is specified (#258)
-- Fixed `pscad_synchronize_pgbs.py` to execute correctly from the MTB folder (#281)
-- Fixed `pscad_synchronize_pgbs.py` failure when the project was not saved before script execution (#288)
-- Fixed PGB `mtb_s_pref_pu` that was accidentally disabled (#289)
-
-##### PowerFactory
-- Fixed garbage output in MTB `execute.ComPython` (line 218) (#207)
-- Fixed Check PowerFactory Model script for state variable derivatives (#208)
-- Fixed Main Transformer Grounding (`MtrfrGnd`) condition check in setup function (#262)
-- Fixed logic for DCC cases where `Pavail0` and `MtrfrGnd0` are not used in the test case sheet (#236)
-
-##### Plotter / HTML Reports
-- Fixed first HTML plot cell being too wide before the browser window is resized (#186)
-- Fixed image plots broken by the introduction of multiple-column HTML layout (#185)
-- Fixed duplicate signal names in `process_psout.py` (#183)
-- Fixed default Unit Measurement EMT signal name (#182)
-- Fixed bug with non-legacy naming in `guide_functions` library (#299)
-- Fixed `psout_to_csv.py` that was broken after `process_psout.py` was updated (#290)
-- Fixed HTML syntax error: missing closing tag on the `mtb.css` stylesheet link (#327)
-- Fixed array conversion to use `np.array` for compatibility with pandas 2.0+ (#332)
-- Suppressed spurious warnings from `choreographer.utils._tmpfile` logger (#333)
-
-##### Utility Scripts
-- Fixed `compare_component_data_with_pscad.py` to ignore geometric models (#189)
-- Fixed `get_dsl_checksums.py` minor bug (#180)
-- Fixed `sys.exit(1)` call that incorrectly used `os.exit(1)` (#296)
-
-##### General
-- Fixed Python 3.7.x compatibility issue caused by `pypdf` (#267)
-- Fixed `Pavail0` assignment logic in the setup function (#202)
-- Fixed bug in the test case sheet for custom cases (#242)
-
----
-
-### [1.1.2] - 2025-06-18
-
-_See repository history for earlier release notes._
 
 ---
 
