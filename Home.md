@@ -16,7 +16,6 @@ MTB includes predefined case sets for:
 2. Set up the MTB in PowerFactory and execute the selected simulation cases
 3. Set up the MTB in PSCAD and execute the selected simulation cases
 4. Plot and compare RMS and EMT results making use of among other things, analytically calculated guide curves, cursor metrics, and visual inspection
-5. Determine if the plant models adheres to the applicable grid code
 
 
 > [!IMPORTANT]
@@ -24,7 +23,7 @@ MTB includes predefined case sets for:
 
 <p align="center">
 	<!-- <img src="https://github.com/user-attachments/assets/2264d07d-e99f-46ab-bbb1-4dceddcc614b" width="800" height="210" alt="MTB workflow from testcase workbook to simulation and plotting"> -->
-	<img width="800" alt="image" src="https://github.com/user-attachments/assets/44053f91-117f-48ea-a00d-b809bd5db55a" />
+	<img width="10000" alt="image" src="https://github.com/user-attachments/assets/0e8cb9a1-f024-4b21-bc7a-244489a544b4" />
 </p>
 
 ## MTB Quickstart [Wiki ](https://github.com/Energinet-SimTools/MTB/wiki)Guides
