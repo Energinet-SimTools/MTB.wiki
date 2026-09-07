@@ -37,7 +37,6 @@ BROWSER_CANDIDATES = [
 
 # Pages stitched in this order; _Footer.md is excluded (appended once at end)
 PAGE_ORDER = [
-    "../MTB/CHANGELOG.md",
     "Home.md",
     "1.-Quickstart-Testcases-Workbook-Guide.md",
     "2.-Quickstart-PowerFactory-Guide.md",
@@ -47,9 +46,20 @@ PAGE_ORDER = [
     "6.-Quickstart-Cursor-Metrics.md",
     "7.-Quickstart-Python-Utility-Scripts.md",
     "A.-Working-with-.psout-files.md",
+    "../MTB/CHANGELOG.md",
 ]
 
 FOOTER_FILE = "_Footer.md"
+
+# Table of contents lists headings (H1), sub-headings (H2) and sub-sub-headings (H3)
+TOC_MAX_LEVEL = 3
+
+# Override the top-level heading shown in the TOC for appendix pages, whose
+# on-page title already carries the letter (e.g. "A. Working with .psout files").
+TOC_TITLE_OVERRIDES = {
+    "A.-Working-with-.psout-files.md": "Appendix A: Working with .psout files",
+    "../MTB/CHANGELOG.md": "Appendix B: Changelog",
+}
 
 
 def has_wiki_pages(path: Path) -> bool:
@@ -351,10 +361,10 @@ def markdown_to_html(markdown: str) -> str:
     )
 
 
-def build_html_document(markdown: str, include_cover: bool = False) -> str:
+def build_html_document(markdown: str, include_cover: bool = False, toc_html: str = "") -> str:
     body = markdown_to_html(markdown)
     cover = build_cover_page() if include_cover else ""
-    body = embed_remote_images(cover + body)
+    body = embed_remote_images(cover + toc_html + body)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -369,6 +379,14 @@ def build_html_document(markdown: str, include_cover: bool = False) -> str:
         .cover-logo {{ border-top: 2px solid #00847c; color: #02525e; font-size: 24pt; font-weight: 700; letter-spacing: 0.02em; margin-top: auto; padding-top: 8mm; width: 70%; }}
         .cover-logo-image {{ margin-top: auto; max-width: 170mm; }}
         .document-content {{ position: relative; }}
+        .toc-page {{ page-break-after: always; }}
+        .toc-page h1 {{ border-bottom: 2px solid #00847c; }}
+        ul.toc-list {{ list-style: none; margin: 0; padding: 0; }}
+        ul.toc-list li {{ margin: 0.3em 0; }}
+        ul.toc-list li.toc-indent-0 {{ font-weight: 700; margin-top: 0.9em; }}
+        ul.toc-list li.toc-indent-1 {{ margin-left: 1.5em; }}
+        ul.toc-list li.toc-indent-2 {{ margin-left: 3em; font-size: 9.5pt; color: #334e52; }}
+        ul.toc-list a {{ color: #1f2933; text-decoration: none; }}
     h1, h2, h3, h4, h5, h6 {{ color: #02525e; page-break-after: avoid; }}
     h1 {{ font-size: 24pt; border-bottom: 2px solid #00847c; padding-bottom: 0.2em; }}
     h2 {{ font-size: 18pt; border-bottom: 1px solid #d8d8d8; padding-bottom: 0.15em; margin-top: 1.4em; }}
@@ -508,6 +526,52 @@ def assert_pdf_images_embedded(html_text: str) -> None:
     print(f"PDF HTML contains {len(data_images)} embedded images")
 
 
+def extract_toc_entries(markdown: str, max_level: int = TOC_MAX_LEVEL) -> list[tuple[int, str, str]]:
+    """Return (level, title, anchor) tuples for headings up to `max_level`, skipping code fences."""
+    entries: list[tuple[int, str, str]] = []
+    in_code = False
+    for line in markdown.splitlines():
+        if line.startswith("```"):
+            in_code = not in_code
+            continue
+        if in_code:
+            continue
+        match = re.match(r"^(#{1,6})\s+(.+)$", line)
+        if not match or len(match.group(1)) > max_level:
+            continue
+        title = re.sub(r"<a\s+name=\"[^\"]+\"></a>", "", match.group(2)).strip()
+        entries.append((len(match.group(1)), title, slugify(title)))
+    return entries
+
+
+def build_table_of_contents(wiki_dir: Path) -> str:
+    """Build a TOC section linking to each page's headings, sub-headings and sub-sub-headings."""
+    items: list[str] = []
+    for page in PAGE_ORDER:
+        path = wiki_dir / page
+        if not path.exists():
+            continue
+        entries = extract_toc_entries(path.read_text(encoding="utf-8"))
+        if not entries:
+            continue
+        top_level = entries[0][0]
+        for level, title, anchor in entries:
+            if level == top_level and page in TOC_TITLE_OVERRIDES:
+                title = TOC_TITLE_OVERRIDES[page]
+            # Drop markdown links/images from the displayed label to avoid nested <a> tags;
+            # the anchor href (computed from the raw title) still matches the real heading id.
+            display_title = re.sub(r"!?\[([^\]]*)\]\([^)]+\)", r"\1", title)
+            indent = level - top_level
+            items.append(f'<li class="toc-indent-{indent}"><a href="#{anchor}">{format_inline(display_title)}</a></li>')
+
+    return (
+        '<section class="toc-page">\n'
+        "<h1>Table of Contents</h1>\n"
+        f'<ul class="toc-list">\n{"".join(items)}\n</ul>\n'
+        "</section>\n"
+    )
+
+
 def build_markdown(wiki_dir: Path) -> str:
     link_map = build_link_map(PAGE_ORDER)
     sections: list[str] = []
@@ -587,23 +651,24 @@ def write_pdf(html_file: Path, output_file: Path) -> None:
 
 
 def merge_pdfs(cover_pdf: Path, body_pdf: Path, footer_pdf: Path, output_file: Path) -> None:
-    """Merge the cover with body pages after stamping the footer onto each body page."""
+    """Merge the cover with body pages after stamping the footer onto each body page.
+
+    The body PDF is cloned as a whole document (not copied page-by-page) so that
+    internal link annotations, such as the table of contents, still resolve to
+    the correct destination pages. The footer is stamped before the cover pages
+    are inserted so the cover itself stays footer-free.
+    """
     try:
         from pypdf import PdfReader, PdfWriter
     except ImportError as exc:
         raise RuntimeError("PDF merging requires pypdf. Install it with: python -m pip install pypdf") from exc
 
-    writer = PdfWriter()
-    cover_reader = PdfReader(cover_pdf)
-    body_reader = PdfReader(body_pdf)
+    writer = PdfWriter(clone_from=str(body_pdf))
     footer_page = PdfReader(footer_pdf).pages[0]
-
-    for page in cover_reader.pages:
-        writer.add_page(page)
-
-    for page in body_reader.pages:
+    for page in writer.pages:
         page.merge_page(footer_page, over=True)
-        writer.add_page(page)
+
+    writer.merge(0, str(cover_pdf))
 
     with output_file.open("wb") as pdf_file:
         writer.write(pdf_file)
@@ -621,8 +686,9 @@ def stitch(wiki_dir: Path, output_file: Path) -> None:
         footer_html_file = output_file.with_name(f"{output_file.stem}_footer.html")
         footer_pdf_file = output_file.with_name(f"{output_file.stem}_footer.pdf")
         body_pdf_file = output_file.with_name(f"{output_file.stem}_body.pdf")
+        toc_html = build_table_of_contents(wiki_dir)
         cover_html = build_html_document("", include_cover=True)
-        html_content = build_html_document(body, include_cover=False)
+        html_content = build_html_document(body, include_cover=False, toc_html=toc_html)
         footer_html = build_footer_html_document()
         assert_pdf_images_embedded(cover_html)
         assert_pdf_images_embedded(html_content)
@@ -630,17 +696,24 @@ def stitch(wiki_dir: Path, output_file: Path) -> None:
         cover_html_file.write_text(cover_html, encoding="utf-8")
         html_file.write_text(html_content, encoding="utf-8")
         footer_html_file.write_text(footer_html, encoding="utf-8")
-        write_pdf(cover_html_file, cover_pdf_file)
-        write_pdf(html_file, body_pdf_file)
-        write_pdf(footer_html_file, footer_pdf_file)
-        merge_pdfs(cover_pdf_file, body_pdf_file, footer_pdf_file, output_file)
-        cover_html_file.unlink(missing_ok=True)
-        cover_pdf_file.unlink(missing_ok=True)
-        footer_html_file.unlink(missing_ok=True)
-        footer_pdf_file.unlink(missing_ok=True)
-        body_pdf_file.unlink(missing_ok=True)
-        print(f"Written Markdown source to {markdown_file}")
-        print(f"Written HTML source to {html_file}")
+        intermediate_files = [
+            markdown_file,
+            html_file,
+            cover_html_file,
+            cover_pdf_file,
+            footer_html_file,
+            footer_pdf_file,
+            body_pdf_file,
+        ]
+        try:
+            write_pdf(cover_html_file, cover_pdf_file)
+            write_pdf(html_file, body_pdf_file)
+            write_pdf(footer_html_file, footer_pdf_file)
+            merge_pdfs(cover_pdf_file, body_pdf_file, footer_pdf_file, output_file)
+        finally:
+            # Always clean up intermediates, even if PDF generation/merging failed partway.
+            for temp_file in intermediate_files:
+                temp_file.unlink(missing_ok=True)
         print(f"Written PDF to {output_file}")
     else:
         output_file.write_text(body, encoding="utf-8")
