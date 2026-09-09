@@ -17,7 +17,6 @@ MTB includes predefined case sets for:
 3. Set up the MTB in PSCAD and execute the selected simulation cases
 4. Plot and compare RMS and EMT results making use of among other things, analytically calculated guide curves, cursor metrics, and visual inspection
 
-
 > [!IMPORTANT]
 > Using MTB is not a guarantee of model compliance. The plant owner remains responsible for ensuring that models comply with the requirements applicable at any time.
 
@@ -26,7 +25,7 @@ MTB includes predefined case sets for:
 	<img width="1000" alt="image" src="https://github.com/user-attachments/assets/2bb9ffc7-150d-482e-b54d-af127151b8b5" />
 </p>
 
-## MTB Quickstart [Wiki ](https://github.com/Energinet-SimTools/MTB/wiki)Guides
+## MTB Quickstart Wiki Guides
 
 | Section | Page                                                                                                                        | Purpose                                                                                   |
 | ------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
@@ -38,7 +37,7 @@ MTB includes predefined case sets for:
 | 6       | [Quickstart Cursor Metrics](https://github.com/Energinet-SimTools/MTB/wiki/6.-Quickstart-Cursor-Metrics)                     | Configure and interpret cursor metric tables.                                             |
 | 7       | [Quickstart Python Utility Scripts](https://github.com/Energinet-SimTools/MTB/wiki/7.-Quickstart-Python-Utility-Scripts)     | Use helper scripts for model checks, data extraction,`.psout` inspection, and recovery. |
 
-## MTB Appendices [Wiki ](https://github.com/Energinet-SimTools/MTB/wiki)Guides
+## MTB Appendices Wiki
 
 | Appendix | Page                                                                                                    | Purpose                                                                                         |
 | -------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -52,7 +51,6 @@ Example PowerFactory and PSCAD setups are available in [setup_examples](https://
 
 - [MTB README](https://github.com/Energinet-SimTools/MTB/blob/main/README.md)
 - [MTB CHANGELOG](https://github.com/Energinet-SimTools/MTB/blob/main/CHANGELOG.md)
-- [MTB Wiki](https://github.com/Energinet-SimTools/MTB/wiki)
 - [MTB Releases](https://github.com/Energinet-SimTools/MTB/releases)
 - [MTB Issues](https://github.com/Energinet-SimTools/MTB/issues)
 - [Energinet electricity rules and regulations](https://en.energinet.dk/rules-regulations-conditions-and-methods/electricity-rules-conditions-and-methods/)
