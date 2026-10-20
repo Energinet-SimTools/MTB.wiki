@@ -16,6 +16,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -627,27 +628,42 @@ def write_pdf(html_file: Path, output_file: Path) -> None:
             f"Use the generated HTML file instead: {html_file}"
         )
 
-    subprocess.run(
-        [
-            browser,
-            "--headless",
-            "--disable-gpu",
-            "--disable-extensions",
-            "--disable-background-networking",
-            "--disable-component-update",
-            "--disable-features=SmartScreenProtection,OptimizationHints,MediaRouter",
-            "--no-first-run",
-            "--no-pdf-header-footer",
-            "--print-to-pdf-no-header",
-            "--run-all-compositor-stages-before-draw",
-            "--virtual-time-budget=10000",
-            f"--print-to-pdf={output_file.resolve()}",
-            html_file.resolve().as_uri(),
-        ],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+    output_file.unlink(missing_ok=True)
+    # A dedicated profile stops the launch from being handed off to an already-running browser,
+    # which otherwise exits with code 0 without writing the PDF.
+    with tempfile.TemporaryDirectory(prefix="mtb_pdf_profile_", ignore_cleanup_errors=True) as profile_dir:
+        result = subprocess.run(
+            [
+                browser,
+                "--headless",
+                f"--user-data-dir={profile_dir}",
+                "--disable-gpu",
+                "--disable-extensions",
+                "--disable-background-networking",
+                "--disable-component-update",
+                "--disable-features=SmartScreenProtection,OptimizationHints,MediaRouter",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--no-pdf-header-footer",
+                "--print-to-pdf-no-header",
+                "--run-all-compositor-stages-before-draw",
+                "--virtual-time-budget=10000",
+                f"--print-to-pdf={output_file.resolve()}",
+                html_file.resolve().as_uri(),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
+            errors="replace",
+        )
+
+    if not output_file.exists() or output_file.stat().st_size == 0:
+        stderr_tail = "\n".join(result.stderr.strip().splitlines()[-20:])
+        raise RuntimeError(
+            f"{Path(browser).name} exited without writing {output_file.name} (from {html_file.name}).\n"
+            f"Browser output:\n{stderr_tail or '<none>'}"
+        )
 
 
 def merge_pdfs(cover_pdf: Path, body_pdf: Path, footer_pdf: Path, output_file: Path) -> None:
