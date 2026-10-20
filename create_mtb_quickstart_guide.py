@@ -27,13 +27,13 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 COVER_GRAPHIC_FILE = SCRIPT_DIR / "Front_page_image.png"
 ENERGINET_LOGO_FILE = SCRIPT_DIR / "Energinet_28203.png"
 BROWSER_CANDIDATES = [
-    "msedge",
     "chrome",
     "google-chrome",
-    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    "msedge",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
 ]
 
 # Pages stitched in this order; _Footer.md is excluded (appended once at end)
@@ -635,8 +635,9 @@ def write_pdf(html_file: Path, output_file: Path) -> None:
         result = subprocess.run(
             [
                 browser,
-                "--headless",
+                "--headless=new",
                 f"--user-data-dir={profile_dir}",
+                "--enable-logging=stderr",
                 "--disable-gpu",
                 "--disable-extensions",
                 "--disable-background-networking",
