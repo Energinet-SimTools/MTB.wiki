@@ -545,9 +545,9 @@ def extract_toc_entries(markdown: str, max_level: int = TOC_MAX_LEVEL) -> list[t
     return entries
 
 
-def build_table_of_contents(wiki_dir: Path) -> str:
-    """Build a TOC section linking to each page's headings, sub-headings and sub-sub-headings."""
-    items: list[str] = []
+def collect_toc_entries(wiki_dir: Path) -> list[tuple[int, str, str]]:
+    """Return (indent, display_title, anchor) for every TOC entry across all pages, in document order."""
+    toc_entries: list[tuple[int, str, str]] = []
     for page in PAGE_ORDER:
         path = wiki_dir / page
         if not path.exists():
@@ -562,8 +562,16 @@ def build_table_of_contents(wiki_dir: Path) -> str:
             # Drop markdown links/images from the displayed label to avoid nested <a> tags;
             # the anchor href (computed from the raw title) still matches the real heading id.
             display_title = re.sub(r"!?\[([^\]]*)\]\([^)]+\)", r"\1", title)
-            indent = level - top_level
-            items.append(f'<li class="toc-indent-{indent}"><a href="#{anchor}">{format_inline(display_title)}</a></li>')
+            toc_entries.append((level - top_level, display_title, anchor))
+    return toc_entries
+
+
+def build_table_of_contents(wiki_dir: Path) -> str:
+    """Build a TOC section linking to each page's headings, sub-headings and sub-sub-headings."""
+    items = [
+        f'<li class="toc-indent-{indent}"><a href="#{anchor}">{format_inline(display_title)}</a></li>'
+        for indent, display_title, anchor in collect_toc_entries(wiki_dir)
+    ]
 
     return (
         '<section class="toc-page">\n'
@@ -667,13 +675,58 @@ def write_pdf(html_file: Path, output_file: Path) -> None:
         )
 
 
-def merge_pdfs(cover_pdf: Path, body_pdf: Path, footer_pdf: Path, output_file: Path) -> None:
+def plain_text(markdown_inline: str) -> str:
+    """Render inline markdown to plain text, e.g. for PDF bookmark titles."""
+    return html.unescape(re.sub(r"<[^>]+>", "", format_inline(markdown_inline))).strip()
+
+
+def add_bookmarks(writer, body_reader, toc_entries: list[tuple[int, str, str]], page_offset: int) -> None:
+    """Add PDF bookmarks mirroring the table of contents.
+
+    Chrome writes a named destination for every heading id targeted by a TOC link,
+    so each bookmark points to the exact heading position in the body PDF.
+    """
+    from pypdf.generic import Fit
+
+    named_destinations = body_reader.named_destinations
+    writer.add_outline_item("Table of Contents", page_offset, fit=Fit.fit())
+    parents: list[tuple[int, object]] = []
+    missing: list[str] = []
+    for indent, title, anchor in toc_entries:
+        destination = named_destinations.get(f"/{anchor}", named_destinations.get(anchor))
+        if destination is None:
+            missing.append(anchor)
+            continue
+        page_number = body_reader.get_destination_page_number(destination) + page_offset
+        while parents and parents[-1][0] >= indent:
+            parents.pop()
+        item = writer.add_outline_item(
+            plain_text(title),
+            page_number,
+            parent=parents[-1][1] if parents else None,
+            fit=Fit.xyz(left=destination.left, top=destination.top),
+            is_open=indent == 0,
+        )
+        parents.append((indent, item))
+    writer.page_mode = "/UseOutlines"
+    if missing:
+        print(f"WARNING: No PDF destination found for {len(missing)} bookmark(s): {', '.join(missing)}")
+
+
+def merge_pdfs(
+    cover_pdf: Path,
+    body_pdf: Path,
+    footer_pdf: Path,
+    output_file: Path,
+    toc_entries: list[tuple[int, str, str]] | None = None,
+) -> None:
     """Merge the cover with body pages after stamping the footer onto each body page.
 
     The body PDF is cloned as a whole document (not copied page-by-page) so that
     internal link annotations, such as the table of contents, still resolve to
     the correct destination pages. The footer is stamped before the cover pages
-    are inserted so the cover itself stays footer-free.
+    are inserted so the cover itself stays footer-free. If `toc_entries` is given,
+    matching PDF bookmarks are added.
     """
     try:
         from pypdf import PdfReader, PdfWriter
@@ -685,7 +738,11 @@ def merge_pdfs(cover_pdf: Path, body_pdf: Path, footer_pdf: Path, output_file: P
     for page in writer.pages:
         page.merge_page(footer_page, over=True)
 
+    cover_page_count = len(PdfReader(cover_pdf).pages)
     writer.merge(0, str(cover_pdf))
+
+    if toc_entries:
+        add_bookmarks(writer, PdfReader(body_pdf), toc_entries, cover_page_count)
 
     with output_file.open("wb") as pdf_file:
         writer.write(pdf_file)
@@ -703,6 +760,7 @@ def stitch(wiki_dir: Path, output_file: Path) -> None:
         footer_html_file = output_file.with_name(f"{output_file.stem}_footer.html")
         footer_pdf_file = output_file.with_name(f"{output_file.stem}_footer.pdf")
         body_pdf_file = output_file.with_name(f"{output_file.stem}_body.pdf")
+        toc_entries = collect_toc_entries(wiki_dir)
         toc_html = build_table_of_contents(wiki_dir)
         cover_html = build_html_document("", include_cover=True)
         html_content = build_html_document(body, include_cover=False, toc_html=toc_html)
@@ -726,7 +784,7 @@ def stitch(wiki_dir: Path, output_file: Path) -> None:
             write_pdf(cover_html_file, cover_pdf_file)
             write_pdf(html_file, body_pdf_file)
             write_pdf(footer_html_file, footer_pdf_file)
-            merge_pdfs(cover_pdf_file, body_pdf_file, footer_pdf_file, output_file)
+            merge_pdfs(cover_pdf_file, body_pdf_file, footer_pdf_file, output_file, toc_entries)
         finally:
             # Always clean up intermediates, even if PDF generation/merging failed partway.
             for temp_file in intermediate_files:
