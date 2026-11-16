@@ -32,17 +32,18 @@ These library functions are:
 
 Two scripts are also provided:
 
-* [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py): extracts all signals listed in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) from `.psout` files and converts them to human-readable `.csv` format.
+* [convert_psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/convert_psout_to_csv.py): extracts all signals listed in [figureSetup.csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/figureSetup.csv) from `.psout` files and converts them to human-readable `.csv` format.
 * [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py): lists all signals and their relative signal paths in a `.psout` file.
 
 ### A.4.1 Script examples
 
-* For more information on using [psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/plotter/psout_to_csv.py), call the script from the command line with `-h` or `--help`, e.g.
+* For more information on using [convert_psout_to_csv](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/convert_psout_to_csv.py), call the script from the command line with `-h` or `--help`, e.g.
 
 ```
-E:\Users\PRW\SAAI\Solbakke_TSO\MTB\plotter>py psout_to_csv.py -h
-usage: psout_to_csv [-h] [-p [PSOUTFOLDER]] [-o [OUTPUTROOTFOLDER]] [-f [FIGURESETUPPATH]] [-c [COMPRESSIONTYPE]] [-q]
-                    [-v]
+E:\Users\PRW\SAAI\Solbakke_TSO\MTB>py utility_scripts\convert_psout_to_csv.py -h
+usage: convert_psout_to_csv [-h] [-p [PSOUTFOLDER]] [-o [OUTPUTROOTFOLDER]]
+                            [-f [FIGURESETUPPATH]] [-c [COMPRESSIONTYPE]] [-q]
+                            [-v]
 
 Convert .psout to .csv with optional compression if required
 
@@ -51,15 +52,19 @@ options:
   -p, --psoutFolder [PSOUTFOLDER]
                         the folder where the .psout files are located
   -o, --outputRootFolder [OUTPUTROOTFOLDER]
-                        the output root folder where the date-time stamped folder will be created and the [compressed]
-                        .csv files will be saved
+                        the output root folder where the date-time stamped
+                        folder will be created and the [compressed] .csv files
+                        will be saved
   -f, --figureSetupPath [FIGURESETUPPATH]
                         the path to the figureSetup.csv file
   -c, --compressionType [COMPRESSIONTYPE]
-                        the output compression type e.g. .zip, .bz2, .gz or .xz
+                        the output compression type e.g. .zip, .bz2, .gz or
+                        .xz
   -q, --quiet           run quietly
   -v, --version         show program's version number and exit
 ```
+
+See also [7.9 Convert .psout files to CSV](7.-Quickstart-Python-Utility-Scripts#79-convert-psout-files-to-csv).
 
 * To list all signals and their relative signal paths in a `.psout` file using [list_psout_signals](https://github.com/Energinet-SimTools/MTB/blob/main/utility_scripts/list_psout_signals.py),
 
