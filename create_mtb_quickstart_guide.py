@@ -24,7 +24,7 @@ from pathlib import Path
 DOCUMENT_TITLE = "MTB 2.0 Quickstart Guide"
 DEFAULT_OUTPUT_FILE = Path(f"{DOCUMENT_TITLE}.pdf")
 SCRIPT_DIR = Path(__file__).resolve().parent
-COVER_GRAPHIC_FILE = SCRIPT_DIR / "Front_page_image.png"
+COVER_GRAPHIC_FILE = SCRIPT_DIR / "MTB_workflow.svg"
 ENERGINET_LOGO_FILE = SCRIPT_DIR / "Energinet_28203.png"
 BROWSER_CANDIDATES = [
     "chrome",
@@ -744,8 +744,18 @@ def merge_pdfs(
     if toc_entries:
         add_bookmarks(writer, PdfReader(body_pdf), toc_entries, cover_page_count)
 
-    with output_file.open("wb") as pdf_file:
+    # Write next to the target first so a locked output file (e.g. open in a PDF viewer
+    # or being synced by OneDrive) doesn't throw away the finished build.
+    temp_output = output_file.with_name(f"{output_file.stem}_new{output_file.suffix}")
+    with temp_output.open("wb") as pdf_file:
         writer.write(pdf_file)
+    try:
+        temp_output.replace(output_file)
+    except OSError as exc:
+        raise RuntimeError(
+            f"Could not overwrite {output_file} ({exc}). Is it open in a PDF viewer or being synced by OneDrive?\n"
+            f"The new PDF was saved as {temp_output}. Close the file and rename it, or run the script again."
+        ) from exc
 
 
 def stitch(wiki_dir: Path, output_file: Path) -> None:
